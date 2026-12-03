@@ -210,7 +210,8 @@ export class App {
   restart() { const c = this.lastCfg; this.paused = false; if (!c) return; if (c.type === 'training') { this.mode.restart(); this.resume(); } else if (c.type === 'match') this.startMatch(c.cfg); else if (c.type === 'mission') this.startMission(c.cfg.id, this.mode?.lastCheckpoint ?? null); }
   pause() { if (this.state !== 'playing' || this.paused) return; this.paused = true; this.game.paused = true; this.menus.pause({ restart: true, restartLabel: this.lastCfg?.type === 'mission' ? 'Voltar ao checkpoint' : this.lastCfg?.type === 'training' ? 'Reiniciar treino' : 'Reiniciar partida' }); speechSynthesis?.cancel?.(); }
   resume() { if (!this.paused) return; this.paused = false; this.game.paused = false; this.menus.hide(); if (!this.isTouch) this.input.requestLock(); this.clock.getDelta(); }
-  enterFullscreen() { try { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })?.then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {}); } catch { /* sem suporte */ } }
+  // só com gesto do usuário ativo: sem ele o navegador recusa e ainda escreve um aviso no console
+  enterFullscreen() { try { if (!document.fullscreenElement && navigator.userActivation?.isActive !== false) document.documentElement.requestFullscreen?.({ navigationUI: 'hide' })?.then(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch(() => {}); } catch { /* sem suporte */ } }
   openBuy() { this.buyOpen = true; this.input.exitLock(); this.menus.buyMenu(this.player, this.mode); this.audio.ui('ui_open'); }
   closeBuy() { if (!this.buyOpen) return; this.buyOpen = false; this.menus.hide(); if (!this.isTouch) this.input.requestLock(); this.audio.ui('ui_close'); }
   buyHotkey(n) { const btns = [...document.querySelectorAll('#buy .cat')][n - 1]?.querySelectorAll('[data-buy]:not(:disabled)'); if (btns?.length) { this._buyCat = n; } void btns; }
