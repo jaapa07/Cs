@@ -22,7 +22,9 @@ const SOURCE = [
   [/^models\/vehicles\/tr_/, 'Quaternius — Train Pack', 'CC0-1.0'],
   [/^models\/vehicles\/air_/, 'Quaternius — Airplane Pack', 'CC0-1.0'],
   [/^models\/buildings\//, 'Quaternius — Ultimate Buildings Pack', 'CC0-1.0'],
+  [/^textures\/ph_/, 'Poly Haven — texturas PBR (tools/import-polyhaven.py)', 'CC0-1.0'],
   [/^textures\//, 'ambientCG (via itz019/tls-textures)', 'CC0-1.0'],
+  [/^skies\//, 'Poly Haven — HDRIs "puresky" convertidos (tools/import-polyhaven.py)', 'CC0-1.0'],
   [/^sfx\/(pistol|rifle|sniper)_shot/, 'The Free Firearm Sound Library (OpenGameArt)', 'CC0-1.0'],
   [/^sfx\/melee_swing|^sfx\/roll_whoosh/, 'artisticdude — Swishes Sound Pack', 'CC0-1.0'],
   [/^sfx\/ks_/, 'Kenney — KenShooter', 'CC0-1.0'],
@@ -54,6 +56,8 @@ for (const f of src) {
 const audioSrc = fs.readFileSync(path.join(ROOT, 'src/audio/AudioSystem.js'), 'utf8'); let am; const are = /'((?:sfx|music)\/[\w.\-]+)'/g; while ((am = are.exec(audioSrc))) refs.add(am[1]);
 // texturas PBR referenciadas por nome
 const matSrc = fs.readFileSync(path.join(ROOT, 'src/render/Materials.js'), 'utf8'); const pre = /pbr: '(\w+)'/g; while ((am = pre.exec(matSrc))) refs.add(`textures/${am[1]}/color.jpg`);
+// céus HDRI citados pelos mapas (fundo 4k, fundo 2k e versão da luz ambiente)
+for (const f of walk(path.join(ROOT, 'src/maps'))) { const t = fs.readFileSync(f, 'utf8'); const hre = /hdri: '(\w+)'/g; let hm; while ((hm = hre.exec(t))) for (const suf of ['', '_2k', '_env']) refs.add(`skies/${hm[1]}${suf}.jpg`); }
 const missing = [...refs].filter(r => !files.includes(r));
 const unknown = files.filter(f => manifest.files[f].license === '?');
 manifest.referenced = [...refs].sort();

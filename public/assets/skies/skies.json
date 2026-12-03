@@ -1,0 +1,37 @@
+{
+ "day_partly_cloudy": {
+  "source": "kloofendal_48d_partly_cloudy_puresky",
+  "sunU": 0.5808,
+  "sunV": 0.1535,
+  "sunElevation": 62.4,
+  "horizon": "#a0a8b9"
+ },
+ "day_clear": {
+  "source": "kloofendal_43d_clear_puresky",
+  "sunU": 0.6038,
+  "sunV": 0.3785,
+  "sunElevation": 21.9,
+  "horizon": "#bfcee2"
+ },
+ "sunset_industrial": {
+  "source": "industrial_sunset_02_puresky",
+  "sunU": 0.5949,
+  "sunV": 0.3938,
+  "sunElevation": 19.1,
+  "horizon": "#9ba7b2"
+ },
+ "dusk": {
+  "source": "table_mountain_1_puresky",
+  "sunU": 0.6419,
+  "sunV": 0.4498,
+  "sunElevation": 9.0,
+  "horizon": "#b4c5d7"
+ },
+ "night": {
+  "source": "kloppenheim_02_puresky",
+  "sunU": 0.5962,
+  "sunV": 0.4399,
+  "sunElevation": 10.8,
+  "horizon": "#3c4248"
+ }
+}

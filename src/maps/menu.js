@@ -2,7 +2,8 @@
 const P = 'models/props/', V = 'models/vehicles/';
 export default {
   id: 'menu', name: 'Menu', subtitle: '', modes: [], seed: 3,
-  sky: { elevation: 7, azimuth: 250, turbidity: 9, rayleigh: 2.8, fog: '#b48a6a', fogDensity: 0.018, sunColor: '#ffb070', sunIntensity: 3.2, hemi: 0.55, hemiSky: '#ffd2b0', hemiGround: '#3a2c24', exposure: 0.9 },
+  outer: [{ mat: 'asphalt', y: -0.06 }],
+  sky: { hdri: 'dusk', elevation: 7, azimuth: 250, turbidity: 9, rayleigh: 2.8, fog: '#b48a6a', fogDensity: 0.018, sunColor: '#ffb070', sunIntensity: 3.2, hemi: 0.55, hemiSky: '#ffd2b0', hemiGround: '#3a2c24', exposure: 0.9 },
   build(b) {
     b.floor(-40, -40, 40, 40, 0, 'asphalt', 0.4);
     b.container(-4, 0, -3.5, 0.08, 'container_blue'); b.container(-4, 2.6, -3.7, 0.04, 'container_orange'); b.container(3.5, 0, -4.2, -0.1, 'container_red');

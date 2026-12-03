@@ -13,6 +13,8 @@ Os sites oficiais (quaternius.com, kenney.nl, ambientcg.com, opengameart.org) es
 | `HamaDler/sami-park-mayhem` | Personagens Quaternius em glTF com as 24 animações; arquivos de áudio | `LICENSE.txt` (CC0) e `CREDITS.md` com manifesto de origem por arquivo. O único arquivo CC-BY do repositório foi deixado de fora |
 | `itz019/tls-textures` | Texturas PBR do ambientCG | O README declara ambientCG, CC0 1.0 |
 
+Depois, com o acesso ao Poly Haven liberado, texturas e céus HDRI passaram a ser baixados direto da API oficial (`api.polyhaven.com`) por `tools/import-polyhaven.py`. Todo o acervo do Poly Haven é CC0.
+
 ## Modelos 3D
 
 - **Quaternius** (CC0), https://quaternius.com
@@ -25,8 +27,28 @@ Os sites oficiais (quaternius.com, kenney.nl, ambientcg.com, opengameart.org) es
 
 ## Texturas
 
-- **ambientCG** (CC0): concreto de calçada, asfalto seco e molhado, tijolo, reboco sujo, metal pintado enferrujado e três pisos cerâmicos.
-- **ZONA QUENTE** (original, canvas): chapa ondulada, pintura desgastada de contêiner, madeira, faixas de risco, grade metálica, mosaicos, grama, terra, letreiros, murais, sprites de partículas e marcas de impacto.
+- **ambientCG** (CC0): concreto de calçada, asfalto seco e molhado, tijolo, reboco sujo e três pisos cerâmicos.
+- **Poly Haven** (CC0), https://polyhaven.com (prefixo `ph_` em `public/assets/textures`):
+  - Concrete Floor Worn 001 (Dimitrios Savva, Rico Cilliers)
+  - Corrugated Iron 02 (Jenelle van Heerden, Sergej Majboroda)
+  - Container Side (Dimitrios Savva)
+  - Metal Plate e Metal Plate 02 (Rob Tuytel)
+  - Rusty Metal Sheet (Amal Kumar)
+  - Brown Planks 05 (Rob Tuytel)
+  - Dark Wooden Planks (Amal Kumar)
+  - Dirty Carpet (Rohit Seervi)
+  - Sparse Grass (Amal Kumar)
+  - Dirt (Charlotte Baglioni)
+- **ZONA QUENTE** (original, canvas): faixas de risco, grade metálica, mosaicos, letreiros, murais, sprites de partículas e marcas de impacto.
+
+## Céus
+
+- **Poly Haven** (CC0), HDRIs em versão "pure sky", convertidos para panoramas JPG em `public/assets/skies`:
+  - Kloofendal 48d Partly Cloudy (Greg Zaal, Jarod Guest): Porto e Favela
+  - Kloofendal 43d Clear (Greg Zaal): Terminal e Treino
+  - Industrial Sunset 02 (Jarod Guest, Sergej Majboroda): Usina e Estação
+  - Table Mountain 1 (Greg Zaal, Jarod Guest): Telhados, Plataforma e menu
+  - Kloppenheim 02 (Greg Zaal, Jarod Guest): mapas noturnos
 
 ## Áudio
 

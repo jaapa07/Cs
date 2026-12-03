@@ -3,7 +3,7 @@
 Gerado a partir de `public/assets/manifest.json`, que `npm run validate:assets -- --write` reescreve.
 O validador confere três coisas: (a) todo caminho de asset citado em `src/` existe no disco; (b) todo arquivo tem fonte e licença conhecidas; (c) as texturas PBR citadas pelos materiais existem.
 
-**Total:** 238 arquivos, cerca de 28 MB. Eles são carregados sob demanda, por mapa.
+**Total:** 299 arquivos, cerca de 31 MB. Eles são carregados sob demanda, por mapa.
 
 | Fonte | Arquivos | Tamanho | Licença | Uso no jogo |
 |---|---:|---:|---|---|
@@ -17,7 +17,9 @@ O validador confere três coisas: (a) todo caminho de asset citado em `src/` exi
 | Kenney: Furniture Pack | 25 | 1,6 MB | CC0 | Mesas, cadeiras, computadores, estantes, camas, sofás, plantas |
 | Quaternius: Tanks, Cars, Public Transport, Train, Airplane | 21 | 3,6 MB | CC0 | Blindados, viaturas, táxis, ônibus, trens, aviões |
 | Quaternius: Ultimate Buildings | 26 | 1,8 MB | CC0 | Casario de fundo da Favela e dos Telhados (recolorido) |
-| ambientCG (via itz019/tls-textures) | 28 | 5,7 MB | CC0 | 10 conjuntos PBR (cor, normal, rugosidade e metal) |
+| ambientCG (via itz019/tls-textures) | 24 | 4,6 MB | CC0 | 8 conjuntos PBR (cor, normal, rugosidade): concreto, asfalto, tijolo, reboco, pisos |
+| Poly Haven: texturas | 36 | 6,9 MB | CC0 | 11 conjuntos PBR (`ph_*`): chapa ondulada, contêiner, chapas de piso, metal enferrujado, tábuas, carpete, grama, terra, concreto |
+| Poly Haven: céus HDRI (pure sky) | 16 | 1,6 MB | CC0 | 5 céus em `skies/`: fundo 4k e 2k, versão 512 px para a luz ambiente e `skies.json` |
 | Free Firearm Sound Library | 3 | 0,06 MB | CC0 | Disparos de pistola, fuzil e sniper |
 | Kenney: sons | 34 | 0,2 MB | CC0 | Interface, passos, recargas, impactos, efeitos |
 | artisticdude: Swishes | 3 | 0,01 MB | CC0 | Faca |
@@ -26,7 +28,7 @@ O validador confere três coisas: (a) todo caminho de asset citado em `src/` exi
 ## Gerado pelo próprio projeto (sem arquivo binário)
 
 - **Arquitetura dos 11 cenários.** É gerada por `MapBuilder`: paredes com vãos de portas e janelas, lajes, escadas com rampa de colisão, contêineres com quadro e travas, caixotes reforçados, tambores, tubulações com abraçadeiras, passarelas com guarda-corpo, vidros quebráveis e cercas.
-- **Texturas de canvas:** chapa ondulada com normal map, pintura desgastada, madeira, faixas de risco, grade, mosaicos, letreiros e murais.
+- **Texturas de canvas:** faixas de risco, grade, mosaicos, letreiros e murais.
 - **Sprites de partículas e marcas de impacto** (concreto, metal, madeira, vidro, sangue, queimado).
 - **Equipamentos:** granadas HE, flash, fumaça, molotov, incendiária e decoy; carga com visor de temporizador; kit de desarme.
 - **Áudio sintetizado:** explosão, bipe, rádio, flash, fogo, vidro, ricochete, ambientes e trilha da campanha.
@@ -37,8 +39,9 @@ O validador confere três coisas: (a) todo caminho de asset citado em `src/` exi
 
 1. `tools/import-assets.sh` copia os pacotes escolhidos dos espelhos e converte FBX para GLB (`tools/fbx2glb.mjs`). Depois aplica `gltf-transform prune`, `dedup` e `meshopt`, redimensiona as texturas para 1024 px em JPG e converte os áudios WAV para OGG Vorbis.
 2. `tools/strip-anims.mjs` remove dos personagens as animações que o jogo não usa, reamostra o que sobra e recomprime.
-3. `tools/validate-assets.mjs --write` gera o manifesto e falha se faltar um arquivo ou uma licença.
-4. Em tempo de execução, `Assets` carrega os GLBs com `MeshoptDecoder`, guarda em cache e clona com `SkeletonUtils` os modelos com rig. Os props repetidos viram `InstancedMesh`.
+3. `tools/import-polyhaven.py` baixa da API do Poly Haven as texturas `ph_*` (1k; o AO é multiplicado na cor, e os conjuntos tingíveis viram cinza) e os céus (HDR 4k → exposição automática, Reinhard, sRGB; JPG 4096, 2048 e 512 px; posição do sol e cor do horizonte em `skies/skies.json`).
+4. `tools/validate-assets.mjs --write` gera o manifesto e falha se faltar um arquivo ou uma licença.
+5. Em tempo de execução, `Assets` carrega os GLBs com `MeshoptDecoder`, guarda em cache e clona com `SkeletonUtils` os modelos com rig. Os props repetidos viram `InstancedMesh`.
 
 ## Limitações conhecidas dos assets
 

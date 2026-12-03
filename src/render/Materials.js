@@ -3,8 +3,9 @@ import { Assets } from '../core/Assets.js';
 import { seeded } from '../core/util.js';
 
 /**
- * Biblioteca de materiais PBR. Texturas fotográficas do ambientCG (CC0) + texturas
- * geradas em canvas para padrões sem equivalente no acervo (chapa ondulada, madeira, faixas de risco, letreiros).
+ * Biblioteca de materiais PBR. Texturas fotográficas do ambientCG e do Poly Haven (CC0; as do Poly Haven têm prefixo `ph_`)
+ * + texturas geradas em canvas para padrões sem equivalente no acervo (faixas de risco, grade, mosaicos, letreiros).
+ * `boost` multiplica a cor: os conjuntos tingíveis foram convertidos para cinza e precisam de ganho para bater com `color`.
  * Cada material define `tile` (metros por repetição) usado pelo gerador de UVs em espaço de mundo.
  */
 const cache = new Map();
@@ -21,46 +22,6 @@ function canvasTex(w, h, draw, { srgb = true, repeat = true } = {}) {
   if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.anisotropy = 8; t.userData.shared = true;
   return t;
-}
-
-function noiseFill(g, w, h, base, amp, seed = 1) {
-  const r = seeded(seed); const img = g.createImageData(w, h); const [R, G, B] = base;
-  for (let i = 0; i < w * h; i++) { const n = (r() - 0.5) * amp; img.data[i * 4] = R + n; img.data[i * 4 + 1] = G + n; img.data[i * 4 + 2] = B + n; img.data[i * 4 + 3] = 255; }
-  g.putImageData(img, 0, 0);
-}
-
-/** Normal map de chapa ondulada (onda senoidal ao longo de X). */
-function corrugatedNormal() {
-  return canvasTex(256, 16, (g, w, h) => {
-    const img = g.createImageData(w, h);
-    for (let x = 0; x < w; x++) {
-      const d = Math.cos((x / w) * Math.PI * 2 * 8) * 0.85; const nx = d, nz = Math.sqrt(1 - nx * nx * 0.5);
-      for (let y = 0; y < h; y++) { const i = (y * w + x) * 4; img.data[i] = (nx * 0.5 + 0.5) * 255; img.data[i + 1] = 128; img.data[i + 2] = nz * 255; img.data[i + 3] = 255; }
-    }
-    g.putImageData(img, 0, 0);
-  }, { srgb: false });
-}
-
-function paintWear(base, seed) {
-  return canvasTex(512, 512, (g, w, h) => {
-    g.fillStyle = base; g.fillRect(0, 0, w, h);
-    const r = seeded(seed);
-    for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '40,30,20' : '255,255,255'},${r() * 0.05})`; const s = 4 + r() * 40; g.fillRect(r() * w, r() * h, s, s * (0.2 + r())); }
-    for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(110,60,25,${0.15 + r() * 0.25})`; const x = r() * w, y = r() * h; g.beginPath(); g.ellipse(x, y, 2 + r() * 12, 2 + r() * 30, 0, 0, Math.PI * 2); g.fill(); }
-    const grad = g.createLinearGradient(0, h, 0, h * 0.75); grad.addColorStop(0, 'rgba(60,40,20,0.35)'); grad.addColorStop(1, 'rgba(60,40,20,0)'); g.fillStyle = grad; g.fillRect(0, h * 0.75, w, h * 0.25);
-  });
-}
-
-function woodPlanks(seed = 3, base = [122, 88, 52]) {
-  return canvasTex(512, 512, (g, w, h) => {
-    const r = seeded(seed); const pw = w / 4;
-    for (let p = 0; p < 4; p++) {
-      const t = 0.8 + r() * 0.35; g.fillStyle = `rgb(${base[0] * t},${base[1] * t},${base[2] * t})`; g.fillRect(p * pw, 0, pw, h);
-      for (let i = 0; i < 70; i++) { g.strokeStyle = `rgba(40,25,10,${0.05 + r() * 0.12})`; g.lineWidth = 1 + r() * 2; g.beginPath(); const x = p * pw + r() * pw; g.moveTo(x, 0); g.bezierCurveTo(x + (r() - 0.5) * 20, h * 0.3, x + (r() - 0.5) * 20, h * 0.7, x + (r() - 0.5) * 10, h); g.stroke(); }
-      g.fillStyle = 'rgba(25,15,5,0.7)'; g.fillRect(p * pw, 0, 3, h);
-      for (let k = 0; k < 2; k++) { g.fillStyle = 'rgba(30,30,30,0.8)'; g.beginPath(); g.arc(p * pw + pw * 0.5, h * (0.1 + k * 0.8), 3, 0, 7); g.fill(); }
-    }
-  });
 }
 
 function hazardStripes() {
@@ -88,12 +49,9 @@ function tileMosaic(seed, colors) {
   });
 }
 
-function grass() { return canvasTex(256, 256, (g, w, h) => { noiseFill(g, w, h, [72, 92, 44], 40, 5); const r = seeded(6); for (let i = 0; i < 1500; i++) { g.fillStyle = `rgba(${90 + r() * 40},${110 + r() * 40},${40 + r() * 20},0.6)`; g.fillRect(r() * w, r() * h, 1, 3 + r() * 5); } }); }
-function dirt() { return canvasTex(256, 256, (g, w, h) => { noiseFill(g, w, h, [104, 84, 62], 36, 11); const r = seeded(12); for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(60,45,30,${r() * 0.4})`; g.beginPath(); g.arc(r() * w, r() * h, 1 + r() * 4, 0, 7); g.fill(); } }); }
-
 const DEFS = {
   concrete: () => ({ pbr: 'sidewalk_concrete', tile: 3, color: '#a9a49b', surf: 'concrete' }),
-  concrete_dark: () => ({ pbr: 'sidewalk_concrete', tile: 3, color: '#77746f', surf: 'concrete' }),
+  concrete_dark: () => ({ pbr: 'ph_concrete_worn', tile: 3, color: '#b4b0aa', surf: 'concrete' }),
   concrete_wall: () => ({ pbr: 'wall_plaster_dirty', tile: 3.5, color: '#9c978e', surf: 'concrete' }),
   asphalt: () => ({ pbr: 'street_asphalt', tile: 5, surf: 'asphalt' }),
   asphalt_wet: () => ({ pbr: 'street_asphalt_wet', tile: 5, surf: 'asphalt', rough: 0.6 }),
@@ -107,28 +65,28 @@ const DEFS = {
   plaster_verde: () => ({ pbr: 'wall_plaster_dirty', tile: 3, color: '#7fbf8e', surf: 'plaster' }),
   plaster_lilas: () => ({ pbr: 'wall_plaster_dirty', tile: 3, color: '#a68fcf', surf: 'plaster' }),
   plaster_branco: () => ({ pbr: 'wall_plaster_dirty', tile: 3, color: '#f0ece2', surf: 'plaster' }),
-  metal_rust: () => ({ pbr: 'metal_rusty_paint', tile: 2.5, surf: 'metal', metal: 0.6 }),
-  metal_plate: () => ({ pbr: 'metal_rusty_paint', tile: 2.5, color: '#9aa0a6', surf: 'metal', metal: 0.7, rough: 0.55 }),
-  metal_dark: () => ({ pbr: 'metal_rusty_paint', tile: 2, color: '#55595e', surf: 'metal', metal: 0.75, rough: 0.5 }),
+  metal_rust: () => ({ pbr: 'ph_rusty_sheet', tile: 2, surf: 'metal', metal: 0.6 }),
+  metal_plate: () => ({ pbr: 'ph_metal_plate', tile: 1, color: '#c8cdd2', boost: 1.4, surf: 'metal', metal: 0.8 }),
+  metal_dark: () => ({ pbr: 'ph_metal_plate_02', tile: 2, color: '#9aa0a8', surf: 'metal', metal: 0.75 }),
   tiles_floor: () => ({ pbr: 'hospital_floor', tile: 2.5, surf: 'tile', rough: 0.35 }),
   tiles_small: () => ({ pbr: 'hospital_small_tiles', tile: 1.2, surf: 'tile' }),
   tiles_wall: () => ({ pbr: 'hospital_wall_tiles', tile: 1.5, surf: 'tile' }),
-  corrugated_grey: () => ({ map: paintWear('#8d9296', 21), normal: corrugatedNormal(), tile: 2.4, surf: 'metal', metal: 0.55, rough: 0.55 }),
-  corrugated_blue: () => ({ map: paintWear('#3d6b8f', 22), normal: corrugatedNormal(), tile: 2.4, surf: 'metal', metal: 0.4, rough: 0.6 }),
-  container_red: () => ({ map: paintWear('#9a3426', 31), normal: corrugatedNormal(), tile: 2.4, surf: 'metal', metal: 0.35, rough: 0.6 }),
-  container_blue: () => ({ map: paintWear('#2f5d86', 32), normal: corrugatedNormal(), tile: 2.4, surf: 'metal', metal: 0.35, rough: 0.6 }),
-  container_green: () => ({ map: paintWear('#3f6b43', 33), normal: corrugatedNormal(), tile: 2.4, surf: 'metal', metal: 0.35, rough: 0.6 }),
-  container_orange: () => ({ map: paintWear('#c0692a', 34), normal: corrugatedNormal(), tile: 2.4, surf: 'metal', metal: 0.35, rough: 0.6 }),
-  container_white: () => ({ map: paintWear('#d6d3cb', 35), normal: corrugatedNormal(), tile: 2.4, surf: 'metal', metal: 0.3, rough: 0.6 }),
-  wood: () => ({ map: woodPlanks(3), tile: 1.6, surf: 'wood', rough: 0.85 }),
-  wood_dark: () => ({ map: woodPlanks(4, [80, 56, 34]), tile: 1.6, surf: 'wood', rough: 0.85 }),
+  corrugated_grey: () => ({ pbr: 'ph_corrugated', tile: 2.7, color: '#c4c9ce', boost: 1.5, surf: 'metal', metal: 0.6 }),
+  corrugated_blue: () => ({ pbr: 'ph_corrugated', tile: 2.7, color: '#3d6b8f', boost: 2.2, surf: 'metal', metal: 0.4, rough: 0.6 }),
+  container_red: () => ({ pbr: 'ph_container', tile: 1.94, color: '#9a3426', boost: 2.2, surf: 'metal', metal: 0.35, rough: 0.65 }),
+  container_blue: () => ({ pbr: 'ph_container', tile: 1.94, color: '#2f5d86', boost: 2.2, surf: 'metal', metal: 0.35, rough: 0.65 }),
+  container_green: () => ({ pbr: 'ph_container', tile: 1.94, color: '#3f6b43', boost: 2.2, surf: 'metal', metal: 0.35, rough: 0.65 }),
+  container_orange: () => ({ pbr: 'ph_container', tile: 1.94, color: '#c0692a', boost: 2.2, surf: 'metal', metal: 0.35, rough: 0.65 }),
+  container_white: () => ({ pbr: 'ph_container', tile: 1.94, color: '#d6d3cb', boost: 2.2, surf: 'metal', metal: 0.3, rough: 0.65 }),
+  wood: () => ({ pbr: 'ph_planks', tile: 1.5, color: '#d9b48a', surf: 'wood' }),
+  wood_dark: () => ({ pbr: 'ph_planks_dark', tile: 2, surf: 'wood' }),
   hazard: () => ({ map: hazardStripes(), tile: 1, surf: 'metal', rough: 0.6 }),
   grating: () => ({ map: grating(), tile: 1, surf: 'metal', metal: 0.8, rough: 0.5, alphaTest: 0.5, side: THREE.DoubleSide }),
   terrazzo: () => ({ map: tileMosaic(41, ['#d9d4c8', '#cfc9bb', '#e3dfd5', '#c8c1b1']), tile: 3, surf: 'tile', rough: 0.25 }),
   tiles_blue: () => ({ map: tileMosaic(42, ['#3c6f9c', '#4579a6', '#356390', '#f2efe6']), tile: 1.2, surf: 'tile', rough: 0.3 }),
-  carpet: () => ({ map: canvasTex(128, 128, (g, w, h) => noiseFill(g, w, h, [58, 66, 92], 18, 7)), tile: 1, surf: 'carpet', rough: 1 }),
-  grass: () => ({ map: grass(), tile: 2, surf: 'grass', rough: 1 }),
-  dirt: () => ({ map: dirt(), tile: 3, surf: 'dirt', rough: 1 }),
+  carpet: () => ({ pbr: 'ph_carpet', tile: 1.2, color: '#5d6a94', boost: 1.6, surf: 'carpet', rough: 1 }),
+  grass: () => ({ pbr: 'ph_grass', tile: 3, surf: 'grass' }),
+  dirt: () => ({ pbr: 'ph_dirt', tile: 4, surf: 'dirt' }),
   glass: () => ({ glass: true, surf: 'glass' }),
   rubber: () => ({ color: '#222326', surf: 'metal', rough: 0.9 }),
   painted_white: () => ({ color: '#e7e4dc', surf: 'plaster', rough: 0.8 }),
@@ -155,6 +113,7 @@ export function getMaterial(name) {
     if (d.transparent) { opts.transparent = true; opts.opacity = d.transparent; }
     mat = new THREE.MeshStandardMaterial(opts);
     if (d.pbr && d.rough != null) mat.roughness = d.rough;
+    if (d.boost) mat.color.multiplyScalar(d.boost); // texturas em cinza (tingíveis) precisam de ganho para a cor final bater com `color`
   }
   mat.name = name; mat.userData.shared = true; mat.userData.surf = d.surf ?? 'concrete'; mat.userData.tile = d.tile ?? 2;
   cache.set(name, mat);

@@ -5,7 +5,8 @@ const P = 'models/props/', V = 'models/vehicles/';
 
 export default {
   id: 'base', name: 'Base Costeira', subtitle: 'Ponta do Meridiano (fictícia)', modes: ['campanha'], seed: 83,
-  sky: { elevation: 30, azimuth: 300, turbidity: 2, rayleigh: 0.6, fog: '#1c2533', fogDensity: 0.01, sunColor: '#a6bcff', sunIntensity: 1.2, hemi: 1.05, hemiSky: '#5b6f9c', hemiGround: '#1d1a17', exposure: 1.5, night: true },
+  outer: [{ mat: 'dirt', y: -0.06 }],
+  sky: { hdri: 'night', elevation: 30, azimuth: 300, turbidity: 2, rayleigh: 0.6, fog: '#1c2533', fogDensity: 0.01, sunColor: '#a6bcff', sunIntensity: 1.2, hemi: 1.05, hemiSky: '#5b6f9c', hemiGround: '#1d1a17', exposure: 1.5, night: true },
   ambience: 'base', radarCut: 8, preview: { pos: [-50, 14, 40], look: [0, 2, 0] },
   build(b) {
     const R = b.rng;

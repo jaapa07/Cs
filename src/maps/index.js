@@ -12,12 +12,12 @@ import base from './base.js';
 /** Variantes de iluminação para a campanha (mesma geometria, outro horário e outras rotas de patrulha). */
 const porto_noite = {
   ...porto, id: 'porto_noite', name: 'Porto de Itaquara (noite)', seed: 42,
-  sky: { elevation: 25, azimuth: 40, turbidity: 2, rayleigh: 0.5, fog: '#1b2433', fogDensity: 0.012, sunColor: '#9db4ff', sunIntensity: 1.1, hemi: 1.0, hemiSky: '#5a6f9c', hemiGround: '#1d1a18', exposure: 1.5, night: true },
+  sky: { hdri: 'night', elevation: 25, azimuth: 40, turbidity: 2, rayleigh: 0.5, fog: '#1b2433', fogDensity: 0.012, sunColor: '#9db4ff', sunIntensity: 1.1, hemi: 1.0, hemiSky: '#5a6f9c', hemiGround: '#1d1a18', exposure: 1.5, night: true },
   build(b) { buildPorto(b, true); },
 };
 const usina_noite = {
   ...usina, id: 'usina_noite', name: 'Usina (noite)', modes: ['campanha'],
-  sky: { elevation: 28, azimuth: 200, turbidity: 2, rayleigh: 0.5, fog: '#1b2230', fogDensity: 0.011, sunColor: '#9db4ff', sunIntensity: 1.1, hemi: 1.0, hemiSky: '#5a6f9c', hemiGround: '#1d1a18', exposure: 1.5, night: true },
+  sky: { hdri: 'night', elevation: 28, azimuth: 200, turbidity: 2, rayleigh: 0.5, fog: '#1b2230', fogDensity: 0.011, sunColor: '#9db4ff', sunIntensity: 1.1, hemi: 1.0, hemiSky: '#5a6f9c', hemiGround: '#1d1a18', exposure: 1.5, night: true },
   build(b) {
     usina.build(b);
     // holofotes adicionais e pontos da missão "Fumaça e Espelhos"

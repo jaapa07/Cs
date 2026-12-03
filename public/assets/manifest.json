@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-03T21:02:01.931Z",
+ "generated": "2026-12-03T22:57:11.677Z",
  "counts": {
   "models/buildings": 26,
   "models/characters": 15,
@@ -9,7 +9,8 @@
   "models/weapons": 32,
   "music": 1,
   "sfx": 40,
-  "textures": 28,
+  "skies": 16,
+  "textures": 60,
   "ui": 11
  },
  "textures": {
@@ -28,9 +29,61 @@
    "normalgl",
    "roughness"
   ],
-  "metal_rusty_paint": [
+  "ph_carpet": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "ph_concrete_worn": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "ph_container": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "ph_corrugated": [
    "color",
    "metalness",
+   "normalgl",
+   "roughness"
+  ],
+  "ph_dirt": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "ph_grass": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "ph_metal_plate": [
+   "color",
+   "metalness",
+   "normalgl",
+   "roughness"
+  ],
+  "ph_metal_plate_02": [
+   "color",
+   "metalness",
+   "normalgl",
+   "roughness"
+  ],
+  "ph_planks": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "ph_planks_dark": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "ph_rusty_sheet": [
+   "color",
    "normalgl",
    "roughness"
   ],
@@ -1121,6 +1174,86 @@
    "source": "Kenney — Interface/Impact Sounds",
    "license": "CC0-1.0"
   },
+  "skies/day_clear.jpg": {
+   "bytes": 124550,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/day_clear_2k.jpg": {
+   "bytes": 42837,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/day_clear_env.jpg": {
+   "bytes": 6173,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/day_partly_cloudy.jpg": {
+   "bytes": 357119,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/day_partly_cloudy_2k.jpg": {
+   "bytes": 125852,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/day_partly_cloudy_env.jpg": {
+   "bytes": 17307,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/dusk.jpg": {
+   "bytes": 237442,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/dusk_2k.jpg": {
+   "bytes": 84289,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/dusk_env.jpg": {
+   "bytes": 11774,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/night.jpg": {
+   "bytes": 353815,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/night_2k.jpg": {
+   "bytes": 79704,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/night_env.jpg": {
+   "bytes": 4510,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/skies.json": {
+   "bytes": 741,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/sunset_industrial.jpg": {
+   "bytes": 159191,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/sunset_industrial_2k.jpg": {
+   "bytes": 50879,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "skies/sunset_industrial_env.jpg": {
+   "bytes": 6813,
+   "source": "Poly Haven — HDRIs \"puresky\" convertidos (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
   "textures/hospital_floor/color.jpg": {
    "bytes": 183054,
    "source": "ambientCG (via itz019/tls-textures)",
@@ -1166,24 +1299,184 @@
    "source": "ambientCG (via itz019/tls-textures)",
    "license": "CC0-1.0"
   },
-  "textures/metal_rusty_paint/color.jpg": {
-   "bytes": 216893,
-   "source": "ambientCG (via itz019/tls-textures)",
+  "textures/ph_carpet/color.jpg": {
+   "bytes": 544323,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
    "license": "CC0-1.0"
   },
-  "textures/metal_rusty_paint/metalness.jpg": {
-   "bytes": 449398,
-   "source": "ambientCG (via itz019/tls-textures)",
+  "textures/ph_carpet/normalgl.jpg": {
+   "bytes": 400734,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
    "license": "CC0-1.0"
   },
-  "textures/metal_rusty_paint/normalgl.jpg": {
-   "bytes": 181987,
-   "source": "ambientCG (via itz019/tls-textures)",
+  "textures/ph_carpet/roughness.jpg": {
+   "bytes": 80765,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
    "license": "CC0-1.0"
   },
-  "textures/metal_rusty_paint/roughness.jpg": {
-   "bytes": 311379,
-   "source": "ambientCG (via itz019/tls-textures)",
+  "textures/ph_concrete_worn/color.jpg": {
+   "bytes": 111770,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_concrete_worn/normalgl.jpg": {
+   "bytes": 112956,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_concrete_worn/roughness.jpg": {
+   "bytes": 176037,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_container/color.jpg": {
+   "bytes": 75806,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_container/normalgl.jpg": {
+   "bytes": 111620,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_container/roughness.jpg": {
+   "bytes": 21953,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_corrugated/color.jpg": {
+   "bytes": 187613,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_corrugated/metalness.jpg": {
+   "bytes": 15234,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_corrugated/normalgl.jpg": {
+   "bytes": 129165,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_corrugated/roughness.jpg": {
+   "bytes": 295774,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_dirt/color.jpg": {
+   "bytes": 189771,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_dirt/normalgl.jpg": {
+   "bytes": 461655,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_dirt/roughness.jpg": {
+   "bytes": 46467,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_grass/color.jpg": {
+   "bytes": 276938,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_grass/normalgl.jpg": {
+   "bytes": 596519,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_grass/roughness.jpg": {
+   "bytes": 116195,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_metal_plate/color.jpg": {
+   "bytes": 174097,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_metal_plate/metalness.jpg": {
+   "bytes": 361769,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_metal_plate/normalgl.jpg": {
+   "bytes": 233861,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_metal_plate/roughness.jpg": {
+   "bytes": 291913,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_metal_plate_02/color.jpg": {
+   "bytes": 159831,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_metal_plate_02/metalness.jpg": {
+   "bytes": 197367,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_metal_plate_02/normalgl.jpg": {
+   "bytes": 50037,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_metal_plate_02/roughness.jpg": {
+   "bytes": 376314,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_planks/color.jpg": {
+   "bytes": 150568,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_planks/normalgl.jpg": {
+   "bytes": 212428,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_planks/roughness.jpg": {
+   "bytes": 42070,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_planks_dark/color.jpg": {
+   "bytes": 190046,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_planks_dark/normalgl.jpg": {
+   "bytes": 171566,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_planks_dark/roughness.jpg": {
+   "bytes": 225147,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_rusty_sheet/color.jpg": {
+   "bytes": 188091,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_rusty_sheet/normalgl.jpg": {
+   "bytes": 47871,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
+   "license": "CC0-1.0"
+  },
+  "textures/ph_rusty_sheet/roughness.jpg": {
+   "bytes": 207081,
+   "source": "Poly Haven — texturas PBR (tools/import-polyhaven.py)",
    "license": "CC0-1.0"
   },
   "textures/sidewalk_concrete/color.jpg": {
@@ -1414,10 +1707,35 @@
   "sfx/wave_clear.ogg",
   "sfx/wave_start.ogg",
   "sfx/weapon_equip.ogg",
+  "skies/day_clear.jpg",
+  "skies/day_clear_2k.jpg",
+  "skies/day_clear_env.jpg",
+  "skies/day_partly_cloudy.jpg",
+  "skies/day_partly_cloudy_2k.jpg",
+  "skies/day_partly_cloudy_env.jpg",
+  "skies/dusk.jpg",
+  "skies/dusk_2k.jpg",
+  "skies/dusk_env.jpg",
+  "skies/night.jpg",
+  "skies/night_2k.jpg",
+  "skies/night_env.jpg",
+  "skies/sunset_industrial.jpg",
+  "skies/sunset_industrial_2k.jpg",
+  "skies/sunset_industrial_env.jpg",
   "textures/hospital_floor/color.jpg",
   "textures/hospital_small_tiles/color.jpg",
   "textures/hospital_wall_tiles/color.jpg",
-  "textures/metal_rusty_paint/color.jpg",
+  "textures/ph_carpet/color.jpg",
+  "textures/ph_concrete_worn/color.jpg",
+  "textures/ph_container/color.jpg",
+  "textures/ph_corrugated/color.jpg",
+  "textures/ph_dirt/color.jpg",
+  "textures/ph_grass/color.jpg",
+  "textures/ph_metal_plate/color.jpg",
+  "textures/ph_metal_plate_02/color.jpg",
+  "textures/ph_planks/color.jpg",
+  "textures/ph_planks_dark/color.jpg",
+  "textures/ph_rusty_sheet/color.jpg",
   "textures/sidewalk_concrete/color.jpg",
   "textures/street_asphalt/color.jpg",
   "textures/street_asphalt_wet/color.jpg",

@@ -6,7 +6,9 @@ Escolhas feitas para resolver ambiguidades do GDD ou limitações do ambiente. Q
 
 - **WebGL2 em vez de WebGPU.** O `WebGPURenderer` do three.js ainda exige outro pipeline de materiais e pós-processamento (TSL), e o ambiente de testes só oferece WebGL por software (SwiftShader). Ficou WebGL2 com `EffectComposer` e as passadas nativas do three.js: SMAA, UnrealBloom, GTAO e OutputPass.
 - **Pós-processamento sem a biblioteca `postprocessing` (pmndrs).** As passadas nativas do three.js cobrem os presets do GDD e evitam mais uma dependência.
-- **Céu físico** (`Sky`) com mapa de ambiente PMREM gerado do próprio céu. A Poly Haven estava inacessível para baixar HDRIs.
+- **Céus HDRI do Poly Haven** (versões "pure sky", só céu), pré-convertidos para JPG equiretangular, em vez de `.hdr`: um 4k de 18 MB vira um JPG de 0,1 a 0,4 MB. O fundo é de 4096 px nos presets Alto e Ultra e de 2048 px nos outros e no celular. A luz ambiente (PMREM) sai de uma versão de 512 px, o que deixa o carregamento rápido. O sol continua sendo a luz direcional do mapa: o panorama é girado (`backgroundRotation`/`environmentRotation`) para o sol da foto ficar no azimute dela. A névoa assume a cor do horizonte do panorama, e a metade de baixo do panorama tem essa mesma cor. Se o arquivo falhar, volta o céu físico procedural (`Sky`).
+- **Chão de fundo** (`outer` em cada mapa): planos grandes, sem colisão, fora da área jogável (terra, grama, asfalto, concreto ou mar), para o mapa não flutuar no vazio. Uma cópia do material esmaece o plano até a cor da névoa antes da distância de desenho, para a borda cortada não aparecer.
+- **Radar sem plano de recorte global:** a câmera ortográfica do radar fica na altura de corte olhando para baixo. O plano de recorte global usado antes podia continuar valendo na renderização seguinte quando o fundo da cena mudava, e cortava tudo que estava perto da câmera.
 - **Sombra do sol que acompanha a câmera.** O frustum é encaixado em texels para não tremer. O tamanho do mapa de sombra depende do preset: desligado no Baixo, 1024, 2048 ou 4096.
 - **Primeira pessoa numa cena separada** (`vmScene`, FOV 62°), renderizada depois do mundo com o depth limpo, para a arma não atravessar paredes. Os braços são a malha real do personagem com rig, com o tronco cortado por um plano de recorte. As mãos chegam à empunhadura por IK de dois ossos.
 - **Armas longas no viewmodel em escala 0,55**, como em FPS comerciais. Em tamanho real, a coronha ocuparia metade da tela.
@@ -36,7 +38,8 @@ Escolhas feitas para resolver ambiguidades do GDD ou limitações do ambiente. Q
 
 - **Os sites oficiais de assets estavam bloqueados** (proxy de rede). Foram usados espelhos públicos no GitHub, com a licença CC0 conferida em cada um (ver `CREDITS.md`).
 - **FBX convertido para GLB em Node** (`tools/fbx2glb.mjs`, FBXLoader + GLTFExporter). Há uma versão corrigida do FBXLoader para o FBX ASCII da Kenney.
-- **Compressão meshopt em todos os GLBs.** **KTX2 não foi usado**, porque o encoder `toktx`/Basis não estava disponível. As texturas são JPG de 1024 px, o que somou cerca de 5,7 MB no total.
+- **Compressão meshopt em todos os GLBs.** **KTX2 não foi usado**, porque o encoder `toktx`/Basis não estava disponível. As texturas são JPG de 1024 px, cerca de 11,5 MB no total (ambientCG + Poly Haven).
+- **Texturas tingíveis:** chapa ondulada, contêiner e carpete do Poly Haven foram convertidos para cinza com brilho médio fixo, e cada material aplica a própria cor (`color` × `boost`). Assim uma textura só serve para contêineres de todas as cores.
 - **Sem LOD por distância:** os modelos já são low-poly (personagens com cerca de 8 mil triângulos). A otimização veio de instanciamento (`InstancedMesh` por malha/material de cada prop), geometria estática unida por material e vidros quebráveis numa única malha. O `BatchedMesh` não foi necessário.
 - **Personagens sem as animações não usadas** (`tools/strip-anims.mjs`): ficaram 14 das 24.
 - **Granadas, carga e kit modelados por código.** Nenhum pacote CC0 acessível tinha versões realistas.

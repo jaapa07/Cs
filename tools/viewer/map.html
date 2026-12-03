@@ -17,5 +17,5 @@ gr.render(); gr.render();
 console.log("shadow", !!gr.sun.shadow.map, gr.renderer.shadowMap.enabled, gr.sun.castShadow, gr.sun.position.toArray().map(v=>v.toFixed(1)).join(","), gr.sun.target.position.toArray().join(","));
 const info = [`load ${(performance.now()-t0).toFixed(0)}ms`, `calls ${gr.renderer.info.render.calls} tris ${gr.renderer.info.render.triangles}`, `nav ${w.nav.ok}`];
 if (q.get('radar')) { document.body.append(w.radar.canvas); w.radar.canvas.style.cssText='position:fixed;left:0;top:0;width:400px'; }
-window.__info = info; window.__done = true;
+window.__gr = gr; window.__w = w; window.__info = info; window.__done = true;
 </script></body></html>

@@ -55,7 +55,7 @@ echo "== construções"
 for f in "$QS"/buildings_pack_3/*.glb; do b=$(basename "$f" .glb); opt "$f" "$OUT/models/buildings/b_${b,,}.glb"; done
 
 echo "== texturas (ambientCG, CC0) -> 1024px JPG"
-for t in sidewalk_concrete street_asphalt street_asphalt_wet wall_brick wall_plaster_dirty metal_rusty_paint hospital_floor hospital_small_tiles hospital_wall_tiles; do
+for t in sidewalk_concrete street_asphalt street_asphalt_wet wall_brick wall_plaster_dirty hospital_floor hospital_small_tiles hospital_wall_tiles; do
   mkdir -p "$OUT/textures/$t"
   for k in Color NormalGL Roughness Metalness; do
     s=$(ls "$TEX/${t}_$k".* 2>/dev/null | head -1 || true); [ -z "$s" ] && continue

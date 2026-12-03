@@ -7,7 +7,8 @@ const WORDS = ['MIRANTE', 'PAZ', 'RESISTE', 'QUEBRADA', 'LUZ', 'AXÉ', 'MORRO', 
 export default {
   id: 'favela', name: 'Favela do Mirante', subtitle: 'Morro do Mirante — zona norte (fictícia)',
   modes: ['bomba', 'casual', 'tdm', 'ffa', 'arena'], seed: 23, size: [100, 90],
-  sky: { elevation: 48, azimuth: 120, turbidity: 5, rayleigh: 1.4, fog: '#cdd6dc', fogDensity: 0.005, sunColor: '#fff0d8', sunIntensity: 2.9, hemi: 0.8, hemiSky: '#cfe3ff', hemiGround: '#7a5a44', exposure: 0.95 },
+  outer: [{ mat: 'dirt', y: -0.06 }],
+  sky: { hdri: 'day_partly_cloudy', elevation: 48, azimuth: 120, turbidity: 5, rayleigh: 1.4, fog: '#cdd6dc', fogDensity: 0.005, sunColor: '#fff0d8', sunIntensity: 2.9, hemi: 0.8, hemiSky: '#cfe3ff', hemiGround: '#7a5a44', exposure: 0.95 },
   ambience: 'urban', radarCut: 9.5,
   preview: { pos: [-38, 16, 40], look: [5, 3, -5] },
 

@@ -4,7 +4,8 @@ const P = 'models/props/', V = 'models/vehicles/';
 
 export default {
   id: 'estacao', name: 'Estação Luz do Norte', subtitle: 'Estação ferroviária central (fictícia)', modes: ['campanha'], seed: 53,
-  sky: { elevation: 18, azimuth: 260, turbidity: 7, rayleigh: 2.4, fog: '#b9b2a8', fogDensity: 0.008, sunColor: '#ffcf9a', sunIntensity: 2.4, hemi: 0.7 },
+  outer: [{ mat: 'dirt', y: -1.26 }],
+  sky: { hdri: 'sunset_industrial', elevation: 18, azimuth: 260, turbidity: 7, rayleigh: 2.4, fog: '#b9b2a8', fogDensity: 0.008, sunColor: '#ffcf9a', sunIntensity: 2.4, hemi: 0.7 },
   ambience: 'station', radarCut: 6, preview: { pos: [-24, 12, 28], look: [24, 0, -6] },
   build(b) {
     const R = b.rng;

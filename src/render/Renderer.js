@@ -7,6 +7,32 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { Settings } from '../core/Settings.js';
+import { Assets } from '../core/Assets.js';
+
+const skyCache = new Map();
+let skyMeta = null;
+function loadTex(file) {
+  if (!skyCache.has(file)) {
+    const p = Assets.tex.loadAsync(Assets.url('skies/' + file)).then(t => {
+      t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; t.userData.shared = true; return t;
+    });
+    p.catch(() => skyCache.delete(file));
+    skyCache.set(file, p);
+  }
+  return skyCache.get(file);
+}
+/**
+ * Panorama de céu: fundo (4096 px nos presets alto/ultra, 2048 px nos outros), versão de 512 px para a luz ambiente
+ * e metadados (posição do sol, cor do horizonte). Fica em cache entre mapas.
+ */
+async function loadSky(name, big) {
+  skyMeta ??= fetch(Assets.url('skies/skies.json')).then(r => { if (!r.ok) throw new Error('skies.json ' + r.status); return r.json(); });
+  skyMeta.catch(() => { skyMeta = null; });
+  const meta = (await skyMeta)[name];
+  if (!meta) throw new Error('céu desconhecido ' + name);
+  const [bg, env] = await Promise.all([loadTex(name + (big ? '.jpg' : '_2k.jpg')), loadTex(name + '_env.jpg')]);
+  return { bg, env, meta };
+}
 
 /** Renderizador principal: cena do mundo + passada do viewmodel (primeira pessoa) + pós-processamento. */
 export class GameRenderer {
@@ -48,6 +74,7 @@ export class GameRenderer {
     this.renderer.shadowMap.enabled = q.shadows; this.sun.castShadow = q.shadows;
     if (q.shadows) { this.sun.shadow.mapSize.set(q.shadowSize, q.shadowSize); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; }
     this.camera.fov = v.fov; this.camera.far = q.drawDistance; this.camera.updateProjectionMatrix();
+    (this.farUniform ??= { value: 0 }).value = q.drawDistance;
     this.fpsLimit = v.fpsLimit || 0;
     this.renderer.toneMappingExposure = v.brightness ?? 1;
     this.buildComposer();
@@ -77,8 +104,13 @@ export class GameRenderer {
     this.composer?.setSize(w, h); this.gtao?.setSize?.(s.x, s.y);
   }
 
-  /** Céu físico + névoa + mapa de ambiente PMREM a partir do próprio céu. */
-  setSky({ elevation = 35, azimuth = 210, turbidity = 6, rayleigh = 1.6, mie = 0.005, fog = '#b7c3cc', fogDensity = 0.006, sunColor = '#fff1d8', sunIntensity = 2.6, hemi = 0.7, hemiSky = '#cfe0ff', hemiGround = '#5a4c3e', exposure = 1, night = false } = {}) {
+  /**
+   * Céu + névoa + mapa de ambiente.
+   * Com `hdri`, o fundo e o ambiente vêm de um panorama do Poly Haven (public/assets/skies), girado para o sol
+   * do panorama coincidir com a luz direcional; a névoa assume a cor do horizonte do panorama.
+   * Sem `hdri` (ou se o arquivo falhar), usa o céu físico procedural.
+   */
+  setSky({ elevation = 35, azimuth = 210, turbidity = 6, rayleigh = 1.6, mie = 0.005, fog = '#b7c3cc', fogDensity = 0.006, sunColor = '#fff1d8', sunIntensity = 2.6, hemi = 0.7, hemiSky = '#cfe0ff', hemiGround = '#5a4c3e', exposure = 1, night = false, hdri = null, bgIntensity = null, envIntensity = null } = {}) {
     const u = this.sky.material.uniforms;
     u.turbidity.value = turbidity; u.rayleigh.value = rayleigh; u.mieCoefficient.value = mie; u.mieDirectionalG.value = 0.8;
     const phi = THREE.MathUtils.degToRad(90 - elevation), theta = THREE.MathUtils.degToRad(azimuth);
@@ -88,13 +120,38 @@ export class GameRenderer {
     this.scene.fog = new THREE.FogExp2(fog, fogDensity);
     this.renderer.toneMappingExposure = exposure * 0.9 * (Settings.data.video.brightness ?? 1);
     this.vmSun.intensity = sunIntensity * 0.4; this.vmHemi.intensity = hemi * 0.6; this.vmHemi.color.set(hemiSky); this.vmHemi.groundColor.set(hemiGround); this.vmSun.color.set(sunColor);
-    // ambiente
+    this.skyToken = (this.skyToken ?? 0) + 1;
+    this.proceduralSky(night, fog);
+    if (!hdri) return Promise.resolve(false);
+    const token = this.skyToken;
+    return loadSky(hdri, this.q.lod >= 2 && !matchMedia('(pointer: coarse)').matches).then(({ bg, env, meta }) => {
+      if (token !== this.skyToken) return false;            // outro mapa já pediu outro céu
+      const bgI = bgIntensity ?? (night ? 0.45 : 1.25);
+      const envI = envIntensity ?? (night ? 1.2 : 2.6);
+      // gira o panorama: o ângulo do sol no mundo (atan2(z, x)) deve cair na coluna do sol no panorama
+      const worldAng = Math.atan2(this.sunDir.z, this.sunDir.x), texAng = (meta.sunU - 0.5) * Math.PI * 2;
+      const rot = new THREE.Euler(0, worldAng - texAng, 0);
+      this.envRT?.dispose(); this.envRT = this.pmrem.fromEquirectangular(env);
+      for (const sc of [this.scene, this.vmScene]) { sc.environment = this.envRT.texture; sc.environmentRotation.copy(rot); }
+      this.scene.environmentIntensity = envI; this.vmScene.environmentIntensity = envI * 0.8;
+      this.scene.background = bg; this.scene.backgroundRotation.copy(rot); this.scene.backgroundIntensity = bgI;
+      this.sky.visible = false;
+      // névoa = horizonte do panorama, com o mesmo ganho do fundo (os dois passam pelo mesmo tone mapping)
+      this.scene.fog.color.set(meta.horizon).multiplyScalar(bgI);
+      return true;
+    }).catch(e => { console.warn('céu HDRI indisponível, usando o procedural:', hdri, e?.message || e); return false; });
+  }
+
+  proceduralSky(night, fog) {
+    const u = this.sky.material.uniforms;
     const envScene = new THREE.Scene(); const sky2 = new Sky(); sky2.scale.setScalar(1000); sky2.material.uniforms = THREE.UniformsUtils.clone(u); envScene.add(sky2);
     if (night) { envScene.background = new THREE.Color('#0c1220'); }
     this.envRT?.dispose(); this.envRT = this.pmrem.fromScene(envScene, 0.02);
-    this.scene.environment = this.envRT.texture; this.scene.environmentIntensity = night ? 0.3 : 0.32;
-    this.vmScene.environment = this.envRT.texture; this.vmScene.environmentIntensity = night ? 0.15 : 0.3;
+    for (const sc of [this.scene, this.vmScene]) { sc.environment = this.envRT.texture; sc.environmentRotation.set(0, 0, 0); }
+    this.scene.environmentIntensity = night ? 0.3 : 0.32;
+    this.vmScene.environmentIntensity = night ? 0.15 : 0.3;
     this.sky.visible = !night;
+    this.scene.backgroundIntensity = 1; this.scene.backgroundRotation.set(0, 0, 0);
     if (night) this.scene.background = new THREE.Color(fog); else this.scene.background = null;
   }
 

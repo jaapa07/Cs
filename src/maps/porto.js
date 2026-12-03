@@ -79,7 +79,8 @@ export function buildPorto(b, night = false) {
 
 export default {
   id: 'porto', name: 'Porto de Itaquara', subtitle: 'Terminal de contêineres — litoral sul (fictício)', modes: ['campanha'], seed: 41,
-  sky: { elevation: 32, azimuth: 140, turbidity: 6, rayleigh: 1.8, fog: '#c9d3d8', fogDensity: 0.006, sunColor: '#fff1dc', sunIntensity: 2.8, hemi: 0.8 },
+  outer: [{ mat: 'concrete_dark', y: -0.06, z1: 28 }, { mat: 'water', y: -1.42, z0: 40 }, { mat: 'water', y: -1.42, x1: -62, z0: 28, z1: 40 }, { mat: 'water', y: -1.42, x0: 62, z0: 28, z1: 40 }],
+  sky: { hdri: 'day_partly_cloudy', elevation: 32, azimuth: 140, turbidity: 6, rayleigh: 1.8, fog: '#c9d3d8', fogDensity: 0.006, sunColor: '#fff1dc', sunIntensity: 2.8, hemi: 0.8 },
   ambience: 'port', radarCut: 7.5, preview: { pos: [-56, 12, 30], look: [10, 0, -10] },
   build(b) { buildPorto(b, false); },
 };

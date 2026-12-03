@@ -6,7 +6,8 @@ export default {
   id: 'usina', name: 'Usina', subtitle: 'Termelétrica São Jorge — Cubatão (fictícia)',
   modes: ['bomba', 'casual', 'tdm', 'ffa', 'arena'],
   seed: 11, size: [116, 96],
-  sky: { elevation: 22, azimuth: 235, turbidity: 8, rayleigh: 2.2, fog: '#c8b9a4', fogDensity: 0.0075, sunColor: '#ffd9a8', sunIntensity: 2.8, hemi: 0.75, hemiSky: '#d8d4ff', hemiGround: '#6b5745', exposure: 0.95 },
+  outer: [{ mat: 'dirt', y: -0.06 }],
+  sky: { hdri: 'sunset_industrial', elevation: 22, azimuth: 235, turbidity: 8, rayleigh: 2.2, fog: '#c8b9a4', fogDensity: 0.0075, sunColor: '#ffd9a8', sunIntensity: 2.8, hemi: 0.75, hemiSky: '#d8d4ff', hemiGround: '#6b5745', exposure: 0.95 },
   ambience: 'industrial',
   preview: { pos: [-20, 28, 50], look: [0, 0, -5] },
 

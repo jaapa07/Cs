@@ -17,7 +17,9 @@ export const CREDITS = [
   ] },
   { group: 'Texturas', items: [
     { what: 'Concreto, asfalto, tijolo, reboco, metal pintado, pisos (PBR)', author: 'ambientCG (via itz019/tls-textures)', license: 'CC0 1.0', url: 'ambientcg.com' },
-    { what: 'Chapa ondulada, madeira, faixas de risco, letreiros (canvas)', author: 'ZONA QUENTE', license: 'original' },
+    { what: 'Chapa ondulada, contêiner, chapas de piso, metal enferrujado, tábuas, carpete, grama, terra, concreto (PBR)', author: 'Poly Haven: Rob Tuytel, Amal Kumar, Dimitrios Savva, Rico Cilliers, Jenelle van Heerden, Sergej Majboroda, Rohit Seervi, Charlotte Baglioni', license: 'CC0 1.0', url: 'polyhaven.com' },
+    { what: 'Céus HDRI (Kloofendal, Industrial Sunset 02, Table Mountain 1, Kloppenheim 02, versões "pure sky")', author: 'Poly Haven: Greg Zaal, Jarod Guest, Sergej Majboroda', license: 'CC0 1.0', url: 'polyhaven.com' },
+    { what: 'Faixas de risco, grade, mosaicos, letreiros (canvas)', author: 'ZONA QUENTE', license: 'original' },
   ] },
   { group: 'Áudio', items: [
     { what: 'The Free Firearm Sound Library (pistola, fuzil, sniper)', author: 'Ben Jaszczak, Brian Nelson, Kevin Heras, Matthew Nanney', license: 'CC0 1.0', url: 'opengameart.org/content/the-free-firearm-sound-library' },

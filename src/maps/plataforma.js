@@ -3,12 +3,12 @@ const P = 'models/props/', V = 'models/vehicles/';
 
 export default {
   id: 'plataforma', name: 'Plataforma Albatroz', subtitle: 'Bacia de Itaquara, 120 km da costa (fictícia)', modes: ['campanha'], seed: 71,
-  sky: { elevation: 4, azimuth: 95, turbidity: 10, rayleigh: 3, mie: 0.01, fog: '#8a7f86', fogDensity: 0.011, sunColor: '#ff9a5c', sunIntensity: 2.4, hemi: 0.55, hemiSky: '#c4a6b8', hemiGround: '#24303a', exposure: 1.05 },
+  outer: [{ mat: 'water', y: -8 }],
+  sky: { hdri: 'dusk', elevation: 4, azimuth: 95, turbidity: 10, rayleigh: 3, mie: 0.01, fog: '#8a7f86', fogDensity: 0.011, sunColor: '#ff9a5c', sunIntensity: 2.4, hemi: 0.55, hemiSky: '#c4a6b8', hemiGround: '#24303a', exposure: 1.05 },
   ambience: 'sea', radarCut: 30, preview: { pos: [-30, 22, 30], look: [0, 10, 0] },
   build(b) {
     const R = b.rng;
     b.boundary(-36, -30, 36, 30, 60, -10);
-    b.floor(-200, -200, 200, 200, -8, 'water', 0.5, { solid: false });
     b.killVolume([-60, -20, -60], [60, -2, 60]);
     // pernas da plataforma
     for (const [x, z] of [[-20, -16], [20, -16], [-20, 16], [20, 16]]) { b.box([x, 0, z], [3, 18, 3], 'container_orange', {}); for (let y = -6; y < 8; y += 4) { b.box([x, y, z], [3.4, 0.3, 3.4], 'metal_dark', { solid: false }); } }

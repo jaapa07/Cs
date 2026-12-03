@@ -22,7 +22,7 @@ Estado do projeto ao fim desta sessão de desenvolvimento, por fase do prompt me
 2. **KTX2.** Converter as texturas com `toktx` ou `basisu` e usar o `KTX2Loader`, se o encoder estiver disponível.
 3. **Animações de 3ª pessoa de recarga e arremesso.** Fazer o retarget da Universal Animation Library (Quaternius, CC0) para o rig dos personagens.
 4. **Dublagem.** Gravar ou licenciar falas pt-BR para substituir a síntese de voz do navegador.
-5. **Mais variedade de texturas.** Com acesso liberado a ambientCG ou Poly Haven, rodar `tools/import-assets.sh` com novos conjuntos e citá-los em `src/render/Materials.js`.
+5. **Mais variedade de texturas.** ✅ Feito com o Poly Haven: 11 conjuntos PBR substituíram as texturas de canvas (contêineres, chapas, madeira, terra, grama, carpete) e 5 céus HDRI substituíram o céu procedural. Para trocar ou acrescentar, edite as listas em `tools/import-polyhaven.py` e rode o script.
 6. **Balanceamento fino.** Fazer sessões de jogo humanas em cada dificuldade e ajustar `src/ai/Difficulty.js` e `src/data/weapons.js`.
 
 ## Como continuar

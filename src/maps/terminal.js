@@ -6,7 +6,8 @@ const P = 'models/props/', V = 'models/vehicles/';
 export default {
   id: 'terminal', name: 'Terminal 4', subtitle: 'Aeroporto Internacional Guará (fictício)',
   modes: ['bomba', 'casual', 'tdm', 'ffa', 'arena'], seed: 31, size: [104, 84],
-  sky: { elevation: 30, azimuth: 300, turbidity: 3.5, rayleigh: 1.2, fog: '#c3cfd9', fogDensity: 0.004, sunColor: '#fff7ea', sunIntensity: 2.7, hemi: 0.85, hemiSky: '#d9e8ff', hemiGround: '#5c5650', exposure: 1.0 },
+  outer: [{ mat: 'asphalt', y: -0.06 }],
+  sky: { hdri: 'day_clear', elevation: 30, azimuth: 300, turbidity: 3.5, rayleigh: 1.2, fog: '#c3cfd9', fogDensity: 0.004, sunColor: '#fff7ea', sunIntensity: 2.7, hemi: 0.85, hemiSky: '#d9e8ff', hemiGround: '#5c5650', exposure: 1.0 },
   ambience: 'airport', radarCut: 4.2,
   preview: { pos: [0, 7.5, 24], look: [-10, 3, 6] },
 

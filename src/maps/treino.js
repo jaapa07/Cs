@@ -2,7 +2,8 @@
 const P = 'models/props/';
 export default {
   id: 'treino', name: 'Estande de Treinamento', subtitle: 'Centro de treinamento da Força Tarefa Meridiano', modes: ['treino'], seed: 5,
-  sky: { elevation: 40, azimuth: 160, turbidity: 4, fog: '#bcc8d2', fogDensity: 0.004, sunIntensity: 2.6 },
+  outer: [{ mat: 'grass', y: -0.06 }],
+  sky: { hdri: 'day_clear', elevation: 40, azimuth: 160, turbidity: 4, fog: '#bcc8d2', fogDensity: 0.004, sunIntensity: 2.6 },
   ambience: 'outdoor',
   preview: { pos: [0, 4, 6], look: [0, 1, -30] },
   build(b) {

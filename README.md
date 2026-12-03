@@ -111,7 +111,7 @@ Sirva os arquivos `.wasm` com o tipo `application/wasm`. A maioria dos servidore
 ```
 src/
   core/      Input, Settings, Storage (versionado), Progression (XP, skins, conquistas), Assets (GLTF + meshopt)
-  render/    Renderer (sombras, céu físico, pós-processamento), Materials (PBR + canvas), Effects (pools), Viewmodel (1ª pessoa com IK)
+  render/    Renderer (sombras, céus HDRI do Poly Haven com céu físico de reserva, pós-processamento), Materials (PBR + canvas), Effects (pools), Viewmodel (1ª pessoa com IK)
   physics/   CollisionWorld (BVH, three-mesh-bvh), CharacterMotor (movimento estilo FPS clássico)
   world/     MapBuilder (arquitetura orientada a dados), World (radar renderizado, navmesh)
   maps/      usina, favela, terminal, treino, porto, estacao, telhados, plataforma, base (+ variantes noturnas)
@@ -121,7 +121,7 @@ src/
   campaign/  CampaignMode (interpretador de missões) e missions/*.json
   audio/     AudioSystem (Web Audio, HRTF 3D, oclusão, síntese, trilha procedural)
   ui/        Menus, HUD, TouchControls, estilos
-tools/       import-assets.sh, fbx2glb.mjs, strip-anims.mjs, validate-assets.mjs, render-previews.py, viewer/
+tools/       import-assets.sh, import-polyhaven.py, fbx2glb.mjs, strip-anims.mjs, validate-assets.mjs, render-previews.py, viewer/
 tests/       unit/ (Vitest) e e2e/ (Playwright)
 ```
 

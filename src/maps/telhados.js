@@ -4,7 +4,8 @@ const P = 'models/props/', V = 'models/vehicles/', B = 'models/buildings/';
 
 export default {
   id: 'telhados', name: 'Telhados do Centro', subtitle: 'Centro histórico de Itaquara (fictício)', modes: ['campanha'], seed: 61,
-  sky: { elevation: 10, azimuth: 80, turbidity: 8, rayleigh: 2.6, fog: '#d4b49a', fogDensity: 0.007, sunColor: '#ffc68a', sunIntensity: 3.0, hemi: 0.65, hemiSky: '#ffd8b8', exposure: 0.95 },
+  outer: [{ mat: 'concrete', y: -0.06 }],
+  sky: { hdri: 'dusk', elevation: 10, azimuth: 80, turbidity: 8, rayleigh: 2.6, fog: '#d4b49a', fogDensity: 0.007, sunColor: '#ffc68a', sunIntensity: 3.0, hemi: 0.65, hemiSky: '#ffd8b8', exposure: 0.95 },
   ambience: 'urban', radarCut: 22, preview: { pos: [-30, 24, 34], look: [6, 4, -16] },
   build(b) {
     const R = b.rng;
