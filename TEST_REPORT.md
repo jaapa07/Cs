@@ -9,7 +9,7 @@ O WebGL rodou por software (SwiftShader), porque o ambiente não tem GPU.
 |---|---|---|
 | Unitários (`npm test`) | Vitest 5 | **48 de 48 passaram** |
 | Validação de assets (`npm run validate:assets`) | script Node | **OK**: nenhum arquivo faltando, nenhum sem licença |
-| Navegador (`npm run e2e`) | Playwright 1.65 + Chrome, sobre a build de produção (`vite preview`) | **21 de 21 passaram** na última execução completa (10,0 min) |
+| Navegador (`npm run e2e`) | Playwright 1.65 + Chrome, sobre a build de produção (`vite preview`) | **21 de 21 passaram** na última execução completa (14,6 min, depois dos céus HDRI, das texturas do Poly Haven e das animações de 3ª pessoa) |
 | Build de produção (`npm run build`) | Vite 8 | OK |
 
 ## Testes unitários (tests/unit)
@@ -58,6 +58,7 @@ As capturas de cada etapa estão em `docs/screenshots/`. Há 30 imagens: menus, 
 
 ### Falhas encontradas pelos testes e corrigidas
 
+1. **Celular (tela cheia):** o Chrome passou a escrever um aviso no console quando `requestFullscreen` é chamado sem gesto do usuário, e o teste exige zero avisos. **Correção:** o jogo só pede tela cheia quando `navigator.userActivation.isActive`.
 1. **Bomba:** quando o jogador que plantou morria na própria explosão, o round era dado à Força Tarefa por "eliminação". **Correção:** a explosão encerra o round antes de aplicar o dano.
 2. **Menus:** os campos `lobby` e `training` tinham o mesmo nome dos métodos e os escondiam, então os botões "Partida contra bots" e "Treinamento" não abriam. **Correção:** o estado foi renomeado para `lobbyCfg` e `trainCfg`.
 3. **Teste de toque:** o evento sintético usava coordenadas fora do botão. Era defeito do teste, que foi corrigido.
