@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden}canvas{width:100%;height:100%;display:block}</style></head>
+<body><canvas id="c"></canvas><script type="module">
+import * as THREE from 'three';
+import { GameRenderer } from '/src/render/Renderer.js';
+import { CharacterModel, APPEARANCES } from '/src/entities/CharacterModel.js';
+import { weaponInstance } from '/src/weapons/WeaponModels.js';
+window.__ZQ_TEST = true;
+const q = new URLSearchParams(location.search);
+const gr = new GameRenderer(document.getElementById('c')); gr.setSky({});
+const g = new THREE.Mesh(new THREE.PlaneGeometry(30,30), new THREE.MeshStandardMaterial({color:'#777'})); g.rotation.x=-Math.PI/2; g.receiveShadow=true; gr.scene.add(g);
+
+const list = [[APPEARANCES.FT[0],'r_eagle','idle',0],[APPEARANCES.FT[1],'p_guard','run',0.3],[APPEARANCES.INS[0],'r_falcon','idle',-0.4],[APPEARANCES.INS[2],'sn_condor','crouch',0],[APPEARANCES.INS[3],'s_wasp','left',0],[APPEARANCES.BOSS,'p_tiger','idle',0],[APPEARANCES.INS[4],'sg_bull','idle',0.2],[APPEARANCES.FT[0],'m_rhino','idle',0]];
+const chars=[];
+for (const [i,[ap,w,st,pitch]] of list.entries()) {
+  const c = await CharacterModel.create(ap); c.root.position.set((i-3.5)*1.4, 0, 0); gr.scene.add(c.root);
+  c.attachWeapon(await weaponInstance(w));
+  chars.push({c,st,pitch});
+}
+const yaw = Number(q.get('yaw')||0.5);
+for (let k=0;k<20;k++) for (const {c,st,pitch} of chars) { const vel = st==='run'?new THREE.Vector3(0,0,-6):st==='left'?new THREE.Vector3(-5,0,0):new THREE.Vector3(); c.update(0.03,{vel,yaw,pitch,crouched:st==='crouch'}); }
+gr.camera.position.set(Number(q.get('cx')||-3), 1.6, Number(q.get('cz')||-6)); gr.camera.lookAt(0,1.0,0);
+gr.render(); window.__done=true;
+</script></body></html>

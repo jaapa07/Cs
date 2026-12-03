@@ -1,0 +1,1427 @@
+{
+ "version": 1,
+ "generated": "2026-12-03T21:02:01.931Z",
+ "counts": {
+  "models/buildings": 26,
+  "models/characters": 15,
+  "models/props": 77,
+  "models/vehicles": 21,
+  "models/weapons": 32,
+  "music": 1,
+  "sfx": 40,
+  "textures": 28,
+  "ui": 11
+ },
+ "textures": {
+  "hospital_floor": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "hospital_small_tiles": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "hospital_wall_tiles": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "metal_rusty_paint": [
+   "color",
+   "metalness",
+   "normalgl",
+   "roughness"
+  ],
+  "sidewalk_concrete": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "street_asphalt": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "street_asphalt_wet": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "wall_brick": [
+   "color",
+   "normalgl",
+   "roughness"
+  ],
+  "wall_plaster_dirty": [
+   "color",
+   "normalgl",
+   "roughness"
+  ]
+ },
+ "files": {
+  "models/buildings/b_1story_gableroof_mat.glb": {
+   "bytes": 35736,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_1story_mat.glb": {
+   "bytes": 49284,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_1story_roundroof_mat.glb": {
+   "bytes": 43612,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_1story_sign_mat.glb": {
+   "bytes": 48512,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_2_mat.glb": {
+   "bytes": 65356,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_balcony_mat.glb": {
+   "bytes": 68200,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_center_mat.glb": {
+   "bytes": 52432,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_columns_mat.glb": {
+   "bytes": 61828,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_double_mat.glb": {
+   "bytes": 63280,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_gableroof_mat.glb": {
+   "bytes": 54232,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_mat.glb": {
+   "bytes": 59732,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_roundroof_mat.glb": {
+   "bytes": 49144,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_sidehouse_mat.glb": {
+   "bytes": 85892,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_sign_mat.glb": {
+   "bytes": 58200,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_slim_mat.glb": {
+   "bytes": 50396,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_stairs_mat.glb": {
+   "bytes": 66380,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_wide_2doors_mat.glb": {
+   "bytes": 100376,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_2story_wide_mat.glb": {
+   "bytes": 70824,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_3story_balcony_mat.glb": {
+   "bytes": 75980,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_3story_slim_mat.glb": {
+   "bytes": 59728,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_3story_small_mat.glb": {
+   "bytes": 52512,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_4story_center_mat.glb": {
+   "bytes": 86896,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_4story_mat.glb": {
+   "bytes": 92004,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_4story_wide_2doors_mat.glb": {
+   "bytes": 159992,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_4story_wide_2doors_roof_mat.glb": {
+   "bytes": 145072,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/buildings/b_6story_stack_mat.glb": {
+   "bytes": 83900,
+   "source": "Quaternius — Ultimate Buildings Pack",
+   "license": "CC0-1.0"
+  },
+  "models/characters/m_adventurer.glb": {
+   "bytes": 820904,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/m_beach.glb": {
+   "bytes": 740380,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/m_casual_2.glb": {
+   "bytes": 723460,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/m_casual_hoodie.glb": {
+   "bytes": 733776,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/m_farmer.glb": {
+   "bytes": 724632,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/m_punk.glb": {
+   "bytes": 722320,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/m_suit.glb": {
+   "bytes": 767204,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/m_swat.glb": {
+   "bytes": 779432,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/m_worker.glb": {
+   "bytes": 718740,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/w_adventurer.glb": {
+   "bytes": 758080,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/w_casual.glb": {
+   "bytes": 739156,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/w_formal.glb": {
+   "bytes": 731444,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/w_punk.glb": {
+   "bytes": 737380,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/w_soldier.glb": {
+   "bytes": 777240,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/characters/w_worker.glb": {
+   "bytes": 738892,
+   "source": "Quaternius — Ultimate Modular Men/Women",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_ac.glb": {
+   "bytes": 13140,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_ac_side.glb": {
+   "bytes": 13404,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_ac_stacked.glb": {
+   "bytes": 13192,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_antenna_1.glb": {
+   "bytes": 3492,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_antenna_2.glb": {
+   "bytes": 9116,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_cable_long.glb": {
+   "bytes": 7120,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_cable_thick.glb": {
+   "bytes": 4776,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_computer.glb": {
+   "bytes": 15148,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_computer_large.glb": {
+   "bytes": 30808,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_door.glb": {
+   "bytes": 9100,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_fence.glb": {
+   "bytes": 5344,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_lever.glb": {
+   "bytes": 10072,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_light_square.glb": {
+   "bytes": 6604,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_light_street_1.glb": {
+   "bytes": 9244,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_light_street_2.glb": {
+   "bytes": 11172,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_lootbox.glb": {
+   "bytes": 17568,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_pipe_1.glb": {
+   "bytes": 3764,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_pipe_2.glb": {
+   "bytes": 3492,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_pipe_corner.glb": {
+   "bytes": 4324,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_pipe_corner_2.glb": {
+   "bytes": 4200,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_platform_2x2.glb": {
+   "bytes": 118616,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_platform_4x2.glb": {
+   "bytes": 126400,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_platform_4x4.glb": {
+   "bytes": 140208,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_rail_long.glb": {
+   "bytes": 3916,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_rail_short.glb": {
+   "bytes": 3944,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_sign_1.glb": {
+   "bytes": 4064,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_sign_2.glb": {
+   "bytes": 4064,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_sign_3.glb": {
+   "bytes": 4052,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_sign_corner_hazard.glb": {
+   "bytes": 4804,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_support.glb": {
+   "bytes": 4392,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_support_long.glb": {
+   "bytes": 10624,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_support_short.glb": {
+   "bytes": 7616,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_tank.glb": {
+   "bytes": 19532,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_tv_1.glb": {
+   "bytes": 10160,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/cp_tv_2.glb": {
+   "bytes": 10420,
+   "source": "Quaternius — Cyberpunk Game Kit",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_bedsingle.glb": {
+   "bytes": 11512,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_bench.glb": {
+   "bytes": 4560,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_bookcaseopen.glb": {
+   "bytes": 6272,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_cardboardboxclosed.glb": {
+   "bytes": 3272,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_cardboardboxopen.glb": {
+   "bytes": 3244,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_chair.glb": {
+   "bytes": 4568,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_chairdesk.glb": {
+   "bytes": 16304,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_computerkeyboard.glb": {
+   "bytes": 2912,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_computerscreen.glb": {
+   "bytes": 3904,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_desk.glb": {
+   "bytes": 7108,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_deskcorner.glb": {
+   "bytes": 7940,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_kitchenfridge.glb": {
+   "bytes": 9484,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_lampsquareceiling.glb": {
+   "bytes": 3432,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_loungechair.glb": {
+   "bytes": 4680,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_loungesofa.glb": {
+   "bytes": 4668,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_plantsmall1.glb": {
+   "bytes": 4588,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_pottedplant.glb": {
+   "bytes": 5256,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_radio.glb": {
+   "bytes": 10840,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_sidetable.glb": {
+   "bytes": 4464,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_speaker.glb": {
+   "bytes": 8300,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_stoolbar.glb": {
+   "bytes": 5316,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_table.glb": {
+   "bytes": 3800,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_tableround.glb": {
+   "bytes": 3304,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_televisionmodern.glb": {
+   "bytes": 3556,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/kn_trashcan.glb": {
+   "bytes": 5008,
+   "source": "Kenney — Furniture Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/st_sign_noparking.glb": {
+   "bytes": 8932,
+   "source": "Quaternius — Modular Streets Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/st_sign_stop.glb": {
+   "bytes": 8420,
+   "source": "Quaternius — Modular Streets Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/st_sign_triangle.glb": {
+   "bytes": 5392,
+   "source": "Quaternius — Modular Streets Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/st_streetlight_double.glb": {
+   "bytes": 42160,
+   "source": "Quaternius — Modular Streets Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/st_streetlight_single.glb": {
+   "bytes": 20140,
+   "source": "Quaternius — Modular Streets Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/st_trafficlight.glb": {
+   "bytes": 11692,
+   "source": "Quaternius — Modular Streets Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/st_trafficlight_2.glb": {
+   "bytes": 12392,
+   "source": "Quaternius — Modular Streets Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/sv_backpack.glb": {
+   "bytes": 37752,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/sv_bonfire.glb": {
+   "bytes": 15052,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/sv_can_red.glb": {
+   "bytes": 10020,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/sv_firstaidkit.glb": {
+   "bytes": 17404,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/sv_gascan.glb": {
+   "bytes": 17508,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/sv_propanetank.glb": {
+   "bytes": 14080,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/sv_radio.glb": {
+   "bytes": 12600,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/sv_tent.glb": {
+   "bytes": 17440,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/sv_trashcan.glb": {
+   "bytes": 15860,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/props/sv_woodlog.glb": {
+   "bytes": 7368,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/air_commercial.glb": {
+   "bytes": 30368,
+   "source": "Quaternius — Airplane Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/air_military.glb": {
+   "bytes": 31696,
+   "source": "Quaternius — Airplane Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/air_private.glb": {
+   "bytes": 29376,
+   "source": "Quaternius — Airplane Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/car_cop.glb": {
+   "bytes": 90396,
+   "source": "Quaternius — Realistic Car Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/car_cop_suv.glb": {
+   "bytes": 98660,
+   "source": "Quaternius — Realistic Car Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/car_normalcar1.glb": {
+   "bytes": 78404,
+   "source": "Quaternius — Realistic Car Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/car_normalcar2.glb": {
+   "bytes": 86048,
+   "source": "Quaternius — Realistic Car Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/car_suv.glb": {
+   "bytes": 87960,
+   "source": "Quaternius — Realistic Car Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/car_taxi.glb": {
+   "bytes": 84460,
+   "source": "Quaternius — Realistic Car Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/pt_ambulance.glb": {
+   "bytes": 38176,
+   "source": "Quaternius — Public Transport Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/pt_bus.glb": {
+   "bytes": 35236,
+   "source": "Quaternius — Public Transport Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/pt_trafficcone.glb": {
+   "bytes": 6064,
+   "source": "Quaternius — Public Transport Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/tank.glb": {
+   "bytes": 159428,
+   "source": "Quaternius — Animated Tanks Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/tank2.glb": {
+   "bytes": 172688,
+   "source": "Quaternius — Animated Tanks Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/tank3.glb": {
+   "bytes": 162280,
+   "source": "Quaternius — Animated Tanks Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/tr_cargotrain_container.glb": {
+   "bytes": 66088,
+   "source": "Quaternius — Train Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/tr_cargotrain_front.glb": {
+   "bytes": 153196,
+   "source": "Quaternius — Train Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/tr_cargotrain_wagon.glb": {
+   "bytes": 125764,
+   "source": "Quaternius — Train Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/tr_highspeed_front.glb": {
+   "bytes": 116576,
+   "source": "Quaternius — Train Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/tr_highspeed_wagon.glb": {
+   "bytes": 113380,
+   "source": "Quaternius — Train Pack",
+   "license": "CC0-1.0"
+  },
+  "models/vehicles/tr_railwaytrack_straight.glb": {
+   "bytes": 23840,
+   "source": "Quaternius — Train Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/fp_p90.glb": {
+   "bytes": 38220,
+   "source": "Quaternius — Animated FPS Guns",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/fp_pistol.glb": {
+   "bytes": 58096,
+   "source": "Quaternius — Animated FPS Guns",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/fp_revolver.glb": {
+   "bytes": 88644,
+   "source": "Quaternius — Animated FPS Guns",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/fp_rifle.glb": {
+   "bytes": 66280,
+   "source": "Quaternius — Animated FPS Guns",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/fp_shotgun.glb": {
+   "bytes": 46000,
+   "source": "Quaternius — Animated FPS Guns",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/fp_sniperrifle.glb": {
+   "bytes": 67656,
+   "source": "Quaternius — Animated FPS Guns",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_ar_1.glb": {
+   "bytes": 30360,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_ar_2.glb": {
+   "bytes": 31840,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_ar_3.glb": {
+   "bytes": 32656,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_ar_4.glb": {
+   "bytes": 57444,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_ar_5.glb": {
+   "bytes": 23236,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_ar_6.glb": {
+   "bytes": 32396,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_grenade_1.glb": {
+   "bytes": 22404,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_grenade_2.glb": {
+   "bytes": 29216,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_grenade_3.glb": {
+   "bytes": 30624,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_pistol_1.glb": {
+   "bytes": 25080,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_pistol_2.glb": {
+   "bytes": 19972,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_pistol_3.glb": {
+   "bytes": 29376,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_sight_1.glb": {
+   "bytes": 8100,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_sight_2.glb": {
+   "bytes": 5500,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_smg_1.glb": {
+   "bytes": 29536,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_smg_2.glb": {
+   "bytes": 31904,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_sniper_1.glb": {
+   "bytes": 38508,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_sniper_2.glb": {
+   "bytes": 26828,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sf_sniper_3.glb": {
+   "bytes": 43772,
+   "source": "Quaternius — Sci-Fi Modular Gun Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sv_knife.glb": {
+   "bytes": 12296,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sv_pistol_1.glb": {
+   "bytes": 23708,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sv_pistol_2.glb": {
+   "bytes": 24888,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sv_revolver_1.glb": {
+   "bytes": 19928,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sv_revolver_2.glb": {
+   "bytes": 19156,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sv_shotgun_1.glb": {
+   "bytes": 23572,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "models/weapons/sv_shotgun_shortstock.glb": {
+   "bytes": 26492,
+   "source": "Quaternius — Survival Pack",
+   "license": "CC0-1.0"
+  },
+  "music/empty_city.ogg": {
+   "bytes": 842800,
+   "source": "yd — EmptyCity (OpenGameArt)",
+   "license": "CC0-1.0"
+  },
+  "sfx/KENNEY_IMPACT_LICENSE.txt": {
+   "bytes": 608,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/KENNEY_INTERFACE_LICENSE.txt": {
+   "bytes": 574,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/SOURCE_CREDITS.md": {
+   "bytes": 5481,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/dry_fire.ogg": {
+   "bytes": 4402,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/ks_death.ogg": {
+   "bytes": 8182,
+   "source": "Kenney — KenShooter",
+   "license": "CC0-1.0"
+  },
+  "sfx/ks_detect.ogg": {
+   "bytes": 4980,
+   "source": "Kenney — KenShooter",
+   "license": "CC0-1.0"
+  },
+  "sfx/ks_door.ogg": {
+   "bytes": 7244,
+   "source": "Kenney — KenShooter",
+   "license": "CC0-1.0"
+  },
+  "sfx/ks_gem.ogg": {
+   "bytes": 4584,
+   "source": "Kenney — KenShooter",
+   "license": "CC0-1.0"
+  },
+  "sfx/ks_hurt.ogg": {
+   "bytes": 4407,
+   "source": "Kenney — KenShooter",
+   "license": "CC0-1.0"
+  },
+  "sfx/ks_impact.ogg": {
+   "bytes": 4105,
+   "source": "Kenney — KenShooter",
+   "license": "CC0-1.0"
+  },
+  "sfx/ks_key.ogg": {
+   "bytes": 4162,
+   "source": "Kenney — KenShooter",
+   "license": "CC0-1.0"
+  },
+  "sfx/ks_level.ogg": {
+   "bytes": 6434,
+   "source": "Kenney — KenShooter",
+   "license": "CC0-1.0"
+  },
+  "sfx/ks_over.ogg": {
+   "bytes": 9424,
+   "source": "Kenney — KenShooter",
+   "license": "CC0-1.0"
+  },
+  "sfx/ks_shoot.ogg": {
+   "bytes": 4552,
+   "source": "Kenney — KenShooter",
+   "license": "CC0-1.0"
+  },
+  "sfx/ks_step.ogg": {
+   "bytes": 4284,
+   "source": "Kenney — KenShooter",
+   "license": "CC0-1.0"
+  },
+  "sfx/melee_swing_0.ogg": {
+   "bytes": 4937,
+   "source": "artisticdude — Swishes Sound Pack",
+   "license": "CC0-1.0"
+  },
+  "sfx/melee_swing_1.ogg": {
+   "bytes": 5192,
+   "source": "artisticdude — Swishes Sound Pack",
+   "license": "CC0-1.0"
+  },
+  "sfx/pistol_shot.ogg": {
+   "bytes": 17989,
+   "source": "The Free Firearm Sound Library (OpenGameArt)",
+   "license": "CC0-1.0"
+  },
+  "sfx/player_hit.ogg": {
+   "bytes": 6295,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/reload_pistol.ogg": {
+   "bytes": 4859,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/reload_rifle.ogg": {
+   "bytes": 4884,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/reload_sniper.ogg": {
+   "bytes": 4886,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/rifle_shot.ogg": {
+   "bytes": 13190,
+   "source": "The Free Firearm Sound Library (OpenGameArt)",
+   "license": "CC0-1.0"
+  },
+  "sfx/roll_whoosh.ogg": {
+   "bytes": 4650,
+   "source": "artisticdude — Swishes Sound Pack",
+   "license": "CC0-1.0"
+  },
+  "sfx/sniper_shot.ogg": {
+   "bytes": 28249,
+   "source": "The Free Firearm Sound Library (OpenGameArt)",
+   "license": "CC0-1.0"
+  },
+  "sfx/step_grass_0.ogg": {
+   "bytes": 6574,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/step_grass_1.ogg": {
+   "bytes": 7483,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/step_grass_2.ogg": {
+   "bytes": 6415,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/step_path_0.ogg": {
+   "bytes": 4607,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/step_path_1.ogg": {
+   "bytes": 4705,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/step_path_2.ogg": {
+   "bytes": 4728,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/ui_click.ogg": {
+   "bytes": 3900,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/ui_close.ogg": {
+   "bytes": 7062,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/ui_confirm.ogg": {
+   "bytes": 7006,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/ui_error.ogg": {
+   "bytes": 4978,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/ui_hover.ogg": {
+   "bytes": 4730,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/ui_open.ogg": {
+   "bytes": 7052,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/wave_clear.ogg": {
+   "bytes": 6007,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/wave_start.ogg": {
+   "bytes": 5406,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "sfx/weapon_equip.ogg": {
+   "bytes": 6189,
+   "source": "Kenney — Interface/Impact Sounds",
+   "license": "CC0-1.0"
+  },
+  "textures/hospital_floor/color.jpg": {
+   "bytes": 183054,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/hospital_floor/normalgl.jpg": {
+   "bytes": 77969,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/hospital_floor/roughness.jpg": {
+   "bytes": 237812,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/hospital_small_tiles/color.jpg": {
+   "bytes": 96530,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/hospital_small_tiles/normalgl.jpg": {
+   "bytes": 209327,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/hospital_small_tiles/roughness.jpg": {
+   "bytes": 171593,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/hospital_wall_tiles/color.jpg": {
+   "bytes": 57977,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/hospital_wall_tiles/normalgl.jpg": {
+   "bytes": 133913,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/hospital_wall_tiles/roughness.jpg": {
+   "bytes": 70756,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/metal_rusty_paint/color.jpg": {
+   "bytes": 216893,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/metal_rusty_paint/metalness.jpg": {
+   "bytes": 449398,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/metal_rusty_paint/normalgl.jpg": {
+   "bytes": 181987,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/metal_rusty_paint/roughness.jpg": {
+   "bytes": 311379,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/sidewalk_concrete/color.jpg": {
+   "bytes": 129285,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/sidewalk_concrete/normalgl.jpg": {
+   "bytes": 231849,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/sidewalk_concrete/roughness.jpg": {
+   "bytes": 258445,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/street_asphalt/color.jpg": {
+   "bytes": 209103,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/street_asphalt/normalgl.jpg": {
+   "bytes": 559132,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/street_asphalt/roughness.jpg": {
+   "bytes": 231279,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/street_asphalt_wet/color.jpg": {
+   "bytes": 132653,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/street_asphalt_wet/normalgl.jpg": {
+   "bytes": 195151,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/street_asphalt_wet/roughness.jpg": {
+   "bytes": 100089,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/wall_brick/color.jpg": {
+   "bytes": 231656,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/wall_brick/normalgl.jpg": {
+   "bytes": 178231,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/wall_brick/roughness.jpg": {
+   "bytes": 235341,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/wall_plaster_dirty/color.jpg": {
+   "bytes": 216941,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/wall_plaster_dirty/normalgl.jpg": {
+   "bytes": 375848,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "textures/wall_plaster_dirty/roughness.jpg": {
+   "bytes": 293678,
+   "source": "ambientCG (via itz019/tls-textures)",
+   "license": "CC0-1.0"
+  },
+  "ui/preview_base.jpg": {
+   "bytes": 22352,
+   "source": "ZONA QUENTE — capturas renderizadas dos mapas (tools/render-previews.py)",
+   "license": "original"
+  },
+  "ui/preview_estacao.jpg": {
+   "bytes": 31554,
+   "source": "ZONA QUENTE — capturas renderizadas dos mapas (tools/render-previews.py)",
+   "license": "original"
+  },
+  "ui/preview_favela.jpg": {
+   "bytes": 27310,
+   "source": "ZONA QUENTE — capturas renderizadas dos mapas (tools/render-previews.py)",
+   "license": "original"
+  },
+  "ui/preview_plataforma.jpg": {
+   "bytes": 16443,
+   "source": "ZONA QUENTE — capturas renderizadas dos mapas (tools/render-previews.py)",
+   "license": "original"
+  },
+  "ui/preview_porto.jpg": {
+   "bytes": 27513,
+   "source": "ZONA QUENTE — capturas renderizadas dos mapas (tools/render-previews.py)",
+   "license": "original"
+  },
+  "ui/preview_porto_noite.jpg": {
+   "bytes": 23679,
+   "source": "ZONA QUENTE — capturas renderizadas dos mapas (tools/render-previews.py)",
+   "license": "original"
+  },
+  "ui/preview_telhados.jpg": {
+   "bytes": 24516,
+   "source": "ZONA QUENTE — capturas renderizadas dos mapas (tools/render-previews.py)",
+   "license": "original"
+  },
+  "ui/preview_terminal.jpg": {
+   "bytes": 30877,
+   "source": "ZONA QUENTE — capturas renderizadas dos mapas (tools/render-previews.py)",
+   "license": "original"
+  },
+  "ui/preview_treino.jpg": {
+   "bytes": 24125,
+   "source": "ZONA QUENTE — capturas renderizadas dos mapas (tools/render-previews.py)",
+   "license": "original"
+  },
+  "ui/preview_usina.jpg": {
+   "bytes": 27259,
+   "source": "ZONA QUENTE — capturas renderizadas dos mapas (tools/render-previews.py)",
+   "license": "original"
+  },
+  "ui/preview_usina_noite.jpg": {
+   "bytes": 24178,
+   "source": "ZONA QUENTE — capturas renderizadas dos mapas (tools/render-previews.py)",
+   "license": "original"
+  }
+ },
+ "referenced": [
+  "models/characters/m_adventurer.glb",
+  "models/characters/m_beach.glb",
+  "models/characters/m_casual_2.glb",
+  "models/characters/m_casual_hoodie.glb",
+  "models/characters/m_farmer.glb",
+  "models/characters/m_punk.glb",
+  "models/characters/m_suit.glb",
+  "models/characters/m_swat.glb",
+  "models/characters/m_worker.glb",
+  "models/characters/w_adventurer.glb",
+  "models/characters/w_casual.glb",
+  "models/characters/w_formal.glb",
+  "models/characters/w_soldier.glb",
+  "models/characters/w_worker.glb",
+  "models/props/cp_ac.glb",
+  "models/props/cp_ac_side.glb",
+  "models/props/cp_ac_stacked.glb",
+  "models/props/cp_antenna_1.glb",
+  "models/props/cp_antenna_2.glb",
+  "models/props/cp_cable_long.glb",
+  "models/props/cp_computer.glb",
+  "models/props/cp_computer_large.glb",
+  "models/props/cp_lever.glb",
+  "models/props/cp_light_street_1.glb",
+  "models/props/cp_light_street_2.glb",
+  "models/props/cp_tank.glb",
+  "models/props/cp_tv_1.glb",
+  "models/props/kn_bedsingle.glb",
+  "models/props/kn_bench.glb",
+  "models/props/kn_bookcaseopen.glb",
+  "models/props/kn_cardboardboxclosed.glb",
+  "models/props/kn_cardboardboxopen.glb",
+  "models/props/kn_chairdesk.glb",
+  "models/props/kn_computerkeyboard.glb",
+  "models/props/kn_computerscreen.glb",
+  "models/props/kn_desk.glb",
+  "models/props/kn_pottedplant.glb",
+  "models/props/kn_stoolbar.glb",
+  "models/props/kn_tableround.glb",
+  "models/props/st_sign_stop.glb",
+  "models/props/st_streetlight_single.glb",
+  "models/props/st_trafficlight.glb",
+  "models/props/sv_backpack.glb",
+  "models/props/sv_bonfire.glb",
+  "models/props/sv_gascan.glb",
+  "models/props/sv_propanetank.glb",
+  "models/props/sv_radio.glb",
+  "models/props/sv_tent.glb",
+  "models/props/sv_trashcan.glb",
+  "models/weapons/sf_ar_1.glb",
+  "models/weapons/sf_ar_2.glb",
+  "models/weapons/sf_ar_3.glb",
+  "models/weapons/sf_ar_4.glb",
+  "models/weapons/sf_ar_5.glb",
+  "models/weapons/sf_smg_1.glb",
+  "models/weapons/sf_sniper_2.glb",
+  "models/weapons/sf_sniper_3.glb",
+  "models/weapons/sv_knife.glb",
+  "models/weapons/sv_pistol_1.glb",
+  "models/weapons/sv_pistol_2.glb",
+  "models/weapons/sv_revolver_2.glb",
+  "models/weapons/sv_shotgun_shortstock.glb",
+  "music/empty_city.ogg",
+  "sfx/dry_fire.ogg",
+  "sfx/ks_death.ogg",
+  "sfx/ks_detect.ogg",
+  "sfx/ks_door.ogg",
+  "sfx/ks_hurt.ogg",
+  "sfx/ks_impact.ogg",
+  "sfx/ks_key.ogg",
+  "sfx/ks_level.ogg",
+  "sfx/melee_swing_0.ogg",
+  "sfx/melee_swing_1.ogg",
+  "sfx/pistol_shot.ogg",
+  "sfx/player_hit.ogg",
+  "sfx/reload_pistol.ogg",
+  "sfx/reload_rifle.ogg",
+  "sfx/reload_sniper.ogg",
+  "sfx/rifle_shot.ogg",
+  "sfx/roll_whoosh.ogg",
+  "sfx/sniper_shot.ogg",
+  "sfx/step_grass_0.ogg",
+  "sfx/step_grass_1.ogg",
+  "sfx/step_grass_2.ogg",
+  "sfx/step_path_0.ogg",
+  "sfx/step_path_1.ogg",
+  "sfx/step_path_2.ogg",
+  "sfx/ui_click.ogg",
+  "sfx/ui_close.ogg",
+  "sfx/ui_confirm.ogg",
+  "sfx/ui_error.ogg",
+  "sfx/ui_hover.ogg",
+  "sfx/ui_open.ogg",
+  "sfx/wave_clear.ogg",
+  "sfx/wave_start.ogg",
+  "sfx/weapon_equip.ogg",
+  "textures/hospital_floor/color.jpg",
+  "textures/hospital_small_tiles/color.jpg",
+  "textures/hospital_wall_tiles/color.jpg",
+  "textures/metal_rusty_paint/color.jpg",
+  "textures/sidewalk_concrete/color.jpg",
+  "textures/street_asphalt/color.jpg",
+  "textures/street_asphalt_wet/color.jpg",
+  "textures/wall_brick/color.jpg",
+  "textures/wall_plaster_dirty/color.jpg"
+ ]
+}

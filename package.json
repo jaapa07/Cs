@@ -1,0 +1,36 @@
+{
+  "name": "zona-quente",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "e2e": "playwright test",
+    "validate:assets": "node tools/validate-assets.mjs",
+    "build:web": "VITE_MODEL_SUFFIX=.json vite build --outDir dist-web && node tools/glb2json.mjs dist-web/assets/models"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "@recast-navigation/three": "^0.44.0",
+    "recast-navigation": "^0.44.0",
+    "three": "^0.187.0",
+    "three-mesh-bvh": "^0.10.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@playwright/test": "^1.65.2",
+    "meshoptimizer": "^1.3.0",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "type": "module"
+}

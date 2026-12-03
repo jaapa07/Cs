@@ -1,0 +1,26 @@
+{
+  "id": "m04", "name": "Linha Quebrada", "location": "Estação Luz do Norte", "map": "estacao", "music": "action",
+  "briefing": [
+    "A Maré Negra plantou duas cargas na Estação Luz do Norte para cobrir a transferência de uma ogiva para um trem de carga.",
+    "A primeira carga está na Plataforma 2. A segunda, no túnel de manobra. Os temporizadores já estão correndo.",
+    "Leve o kit: com ele, cada desarme leva poucos segundos."
+  ],
+  "debrief": ["As duas cargas foram desarmadas. O trem de carga estava vazio: a ogiva já tinha sido levada para o centro da cidade.", "Um atirador de elite da Maré Negra protege a rota pelos telhados."],
+  "tips": "O temporizador de cada carga aparece no objetivo. Granadas de fumaça ajudam a atravessar as plataformas.",
+  "player": { "loadout": ["r_lynx", "p_guard", "kit", "smoke", "he"], "armor": 100, "helmet": true },
+  "squad": [ { "name": "Cabo Ramos", "weapon": "r_eagle" }, { "name": "Sd. Vieira", "weapon": "sg_bull" } ],
+  "stars": { "time": 240, "timeLabel": "em até 4 min", "accuracy": 0.3 },
+  "objectives": [
+    { "id": "carga1", "type": "defuse", "target": "bomba1", "time": 110, "text": "Desarme a carga na Plataforma 2" },
+    { "id": "carga2", "type": "defuse", "target": "bomba2", "time": 75, "text": "Desarme a carga no túnel de manobra" }
+  ],
+  "interactables": [ { "id": "bomba1", "point": "bomba1", "model": "bomb", "duration": 5, "label": "desarmar (kit)" }, { "id": "bomba2", "point": "bomba2", "model": "bomb", "duration": 5, "label": "desarmar (kit)" } ],
+  "groups": {
+    "plataforma": [ { "point": "e1" }, { "point": "e2", "weapon": "s_wasp" }, { "point": "e3" }, { "point": "e5", "weapon": "sn_hawk" } ],
+    "tunel": [ { "point": "e4", "weapon": "sg_bull" }, { "point": "e6" }, { "point": "e7", "grenades": ["flash"] }, { "point": "e8", "heavy": true, "weapon": "m_rhino" } ]
+  },
+  "triggers": [
+    { "on": "start", "actions": [ { "spawn": "plataforma" }, { "say": [["Cap. Brandão", "Duas cargas, dois temporizadores. Plataforma 2 primeiro, depois o túnel a leste."], ["Sgt. Lia Moraes", "Correndo!"]] } ] },
+    { "on": "complete:carga1", "actions": [ { "checkpoint": "Plataforma 2" }, { "spawn": "tunel" }, { "say": [["Cabo Ramos", "Uma já foi! O túnel fica no fim das vias, a leste."]] } ] }
+  ]
+}

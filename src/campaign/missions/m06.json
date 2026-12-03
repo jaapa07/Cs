@@ -1,0 +1,29 @@
+{
+  "id": "m06", "name": "Fumaça e Espelhos", "location": "Usina São Jorge — noite", "map": "usina_noite", "music": "action",
+  "briefing": [
+    "A Maré Negra tomou a sala de controle da Usina São Jorge para usar a rede de alta tensão como amplificador do pulso.",
+    "A sala de controle fica na casa de máquinas, a leste. O pátio central está coberto por atiradores.",
+    "Use granadas: fumaça para atravessar, flash para entrar, HE para tirar os inimigos da cobertura."
+  ],
+  "debrief": ["A sala de controle é nossa. Os registros mostram a última ogiva saindo de helicóptero rumo à Plataforma Albatroz, em alto-mar."],
+  "tips": "Segure o botão para arremessar mais longe; o botão direito faz um arremesso curto.",
+  "player": { "loadout": ["r_eagle", "p_guard", "smoke", "flash", "he", "incend"], "armor": 100, "helmet": true },
+  "squad": [ { "name": "Cabo Ramos", "weapon": "r_eagle" }, { "name": "Sd. Vieira", "weapon": "sg_bull" }, { "name": "Ten. Okada", "weapon": "r_eagle" } ],
+  "stars": { "time": 420, "timeLabel": "em até 7 min", "accuracy": 0.3 },
+  "objectives": [
+    { "id": "patio", "type": "kill", "group": "patio", "text": "Rompa a defesa do pátio central" },
+    { "id": "entrada", "type": "reach", "zone": "controle", "text": "Entre na casa de máquinas" },
+    { "id": "controle", "type": "kill", "group": "controle", "text": "Retome a sala de controle" },
+    { "id": "segurar", "type": "hold", "zone": "controle", "time": 45, "text": "Segure a sala de controle" }
+  ],
+  "groups": {
+    "patio": [ { "point": "u1", "weapon": "sn_hawk" }, { "point": "u2" }, { "point": "u3", "grenades": ["he"] }, { "point": "u4", "weapon": "s_wasp" }, { "point": "u5" } ],
+    "controle": [ { "point": "u6", "weapon": "sg_bull" }, { "point": "u7" }, { "point": "u8", "weapon": "sn_hawk" }, { "point": "u9", "heavy": true, "weapon": "m_rhino" } ],
+    "contra": [ { "point": "u10", "hunt": true }, { "point": "u11", "hunt": true, "weapon": "s_mole" }, { "point": "u12", "hunt": true, "grenades": ["flash"] }, { "point": "u5", "hunt": true } ]
+  },
+  "triggers": [
+    { "on": "start", "actions": [ { "spawn": "patio" }, { "smoke": "fumaca1" }, { "say": [["Cap. Brandão", "Meridiano, a usina é de vocês. Sala de controle na casa de máquinas, a leste."], ["Sgt. Lia Moraes", "Fumaça no pátio. Vamos."]] } ] },
+    { "on": "complete:patio", "actions": [ { "checkpoint": "Pátio" }, { "squad": "avancar", "at": "controle" } ] },
+    { "on": "complete:controle", "actions": [ { "spawn": "contra" }, { "say": [["Ten. Okada", "Contra-ataque vindo do túnel!"]] }, { "checkpoint": "Sala de controle" } ] }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "m08", "name": "Meridiano", "location": "Base Costeira Meridiano — madrugada", "map": "base", "music": "action",
+  "briefing": [
+    "Esta é a última noite da Operação Meridiano. Vasco 'Arraia' Lacerda, líder da Maré Negra, tomou a Base Costeira e preparou o lançamento da ogiva principal.",
+    "Rompa o portão, limpe o pátio e alcance o bunker de comando para abortar o lançamento.",
+    "Arraia vai estar no hangar com sua guarda pessoal e blindagem pesada. Ele não se rende."
+  ],
+  "debrief": [
+    "O lançamento foi abortado a 40 segundos do zero. Arraia caiu no hangar, e com ele a Maré Negra.",
+    "As quatro ogivas de Ponta Seca foram recuperadas. A Força Tarefa Meridiano será condecorada em silêncio, como sempre.",
+    "Sargento Lia Moraes, missão cumprida."
+  ],
+  "tips": "O chefe tem três fases: a partir de 2/3 e de 1/3 da vida, ele chama reforços e muda de tática.",
+  "player": { "loadout": ["r_eagle", "p_tiger", "he", "flash", "smoke", "incend"], "armor": 100, "helmet": true, "ammoMult": 3 },
+  "squad": [ { "name": "Cabo Ramos", "weapon": "r_eagle" }, { "name": "Sd. Vieira", "weapon": "sg_bull" }, { "name": "Ten. Okada", "weapon": "sn_condor" } ],
+  "stars": { "time": 600, "timeLabel": "em até 10 min", "accuracy": 0.3 },
+  "objectives": [
+    { "id": "portao", "type": "kill", "group": "portao", "text": "Rompa o portão da base" },
+    { "id": "patio", "type": "kill", "group": "patio", "text": "Limpe o pátio e as casernas" },
+    { "id": "chefe", "type": "boss", "text": "Derrote Arraia no hangar" },
+    { "id": "console", "type": "interact", "target": "console", "text": "Aborte o lançamento no bunker de comando" }
+  ],
+  "interactables": [ { "id": "console", "point": "console", "model": "models/props/kn_computerkeyboard.glb", "size": 0.6, "duration": 5, "label": "abortar o lançamento" } ],
+  "groups": {
+    "portao": [ { "point": "b5" }, { "point": "b6", "weapon": "s_wasp" }, { "point": "b1", "weapon": "sn_hawk" } ],
+    "patio": [ { "point": "b2" }, { "point": "b3", "weapon": "sg_bull" }, { "point": "b4" }, { "point": "b7", "grenades": ["he"] }, { "point": "b8", "heavy": true, "weapon": "m_rhino" } ],
+    "boss": [ { "point": "boss", "boss": true, "name": "Arraia", "hp": 900, "armor": 100, "helmet": true, "weapon": "m_rhino", "difficulty": "elite", "look": "hangar" }, { "point": "b9" }, { "point": "b10", "weapon": "sn_hawk" } ],
+    "guarda1": [ { "point": "b9", "hunt": true, "weapon": "sg_bull" }, { "point": "b8", "hunt": true }, { "point": "b4", "hunt": true, "grenades": ["flash"] } ],
+    "guarda2": [ { "point": "b10", "hunt": true, "weapon": "s_wasp" }, { "point": "b3", "hunt": true, "heavy": true, "weapon": "m_rhino" }, { "point": "b7", "hunt": true } ],
+    "bunker": [ { "point": "b11" }, { "point": "b12", "weapon": "sg_bull" } ]
+  },
+  "triggers": [
+    { "on": "start", "actions": [ { "spawn": "portao" }, { "say": [["Cap. Brandão", "Meridiano, a contagem de lançamento começou. Vocês têm o que restar da noite."], ["Sgt. Lia Moraes", "Por Ponta Seca. Vamos terminar isso."]] } ] },
+    { "on": "complete:portao", "actions": [ { "checkpoint": "Portão" }, { "say": [["Ten. Okada", "Portão aberto. Pátio à frente, casernas à esquerda."]] } ] },
+    { "on": "complete:patio", "actions": [ { "checkpoint": "Pátio" }, { "spawn": "boss" }, { "say": [["Arraia", "Moraes! Você chegou tarde. A capital vai ficar no escuro, e eu vou estar longe.", "vilao"], ["Sgt. Lia Moraes", "Hangar. Comigo!"]] } ] },
+    { "on": "health:boss<0.66", "actions": [ { "spawn": "guarda1" }, { "smoke": "hangar" }, { "say": [["Arraia", "Guarda! Ninguém sai deste hangar!", "vilao"]] } ] },
+    { "on": "health:boss<0.33", "actions": [ { "spawn": "guarda2" }, { "say": [["Arraia", "Então vamos cair juntos!", "vilao"]] } ] },
+    { "on": "complete:chefe", "actions": [ { "checkpoint": "Hangar" }, { "spawn": "bunker" }, { "say": [["Cap. Brandão", "Arraia caiu! Bunker de comando, agora! Faltam menos de dois minutos!"]] } ] },
+    { "on": "interact:console", "actions": [ { "say": [["Sgt. Lia Moraes", "Lançamento abortado. Repito: lançamento abortado."], ["Cap. Brandão", "Ouvimos, Meridiano. Voltem para casa."]] } ] }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "m01", "name": "Primeiro Contato", "location": "Porto de Itaquara — dia", "map": "porto", "music": "tense",
+  "briefing": [
+    "2031. Há seis dias, uma célula da Maré Negra invadiu o depósito naval de Ponta Seca e levou quatro ogivas de pulso eletromagnético.",
+    "A inteligência rastreou um caminhão até o Armazém 7 do Porto de Itaquara. Sargento Lia Moraes, você lidera o esquadrão Meridiano: limpe o armazém e encontre o manifesto de carga.",
+    "Este é seu primeiro contato com a Maré Negra em campo. Eles são poucos, mas bem armados."
+  ],
+  "debrief": ["O manifesto aponta para o cargueiro Estrela do Sul, atracado no mesmo porto. Ele parte à meia-noite.", "Capitão Brandão autoriza uma infiltração noturna."],
+  "tips": "WASD para mover, mouse para mirar, R recarrega, Ctrl agacha, Shift anda em silêncio. Q dá ordens ao esquadrão.",
+  "player": { "loadout": ["r_eagle", "p_guard", "flash", "smoke"], "armor": 100, "helmet": true },
+  "squad": [ { "name": "Cabo Ramos", "weapon": "r_eagle" }, { "name": "Sd. Vieira", "weapon": "s_wasp" } ],
+  "stars": { "time": 420, "timeLabel": "em até 7 min", "accuracy": 0.3 },
+  "objectives": [
+    { "id": "patio", "type": "reach", "zone": "patio", "text": "Atravesse o pátio de contêineres" },
+    { "id": "limpar", "type": "kill", "group": "patrulha", "text": "Neutralize a patrulha do pátio" },
+    { "id": "armazem", "type": "reach", "zone": "armazem", "text": "Entre no Armazém 7" },
+    { "id": "defesa", "type": "kill", "group": "armazem", "text": "Limpe o armazém" },
+    { "id": "manifesto", "type": "interact", "target": "manifesto", "text": "Recupere o manifesto no escritório" }
+  ],
+  "interactables": [ { "id": "manifesto", "point": "manifesto", "model": "models/props/kn_computerscreen.glb", "size": 0.5, "duration": 3, "label": "copiar o manifesto" } ],
+  "groups": {
+    "patrulha": [ { "point": "g1", "weapon": "r_lynx" }, { "point": "g2", "weapon": "s_wasp", "patrol": ["g2", "g3", "g4"] }, { "point": "g3", "weapon": "r_falcon" } ],
+    "armazem": [ { "point": "w1" }, { "point": "w2", "weapon": "sg_bull" }, { "point": "w3" }, { "point": "w4", "weapon": "s_mole" }, { "point": "w5", "grenades": ["he"] } ]
+  },
+  "triggers": [
+    { "on": "start", "actions": [ { "spawn": "patrulha" }, { "say": [["Cap. Brandão", "Meridiano, aqui é Central. Vocês estão no portão oeste. Armazém 7 fica a leste do pátio."], ["Sgt. Lia Moraes", "Entendido, Central. Esquadrão, em cunha e de olhos abertos."]] }, { "hint": "Pressione Q para alternar ordens do esquadrão: seguir, segurar, avançar." } ] },
+    { "on": "complete:limpar", "actions": [ { "say": [["Cabo Ramos", "Pátio limpo. Tem movimento perto do Armazém 7."]] }, { "checkpoint": "Pátio" } ] },
+    { "on": "enter:armazem", "actions": [ { "spawn": "armazem" }, { "say": [["Sgt. Lia Moraes", "Contato dentro do armazém! Cobertura!"]] }, { "music": "action" } ] },
+    { "on": "complete:defesa", "actions": [ { "say": [["Sd. Vieira", "Armazém limpo. Escritório fica no mezanino, sargento."]] }, { "checkpoint": "Armazém" } ] },
+    { "on": "interact:manifesto", "actions": [ { "say": [["Sgt. Lia Moraes", "Manifesto copiado. Destino: cargueiro Estrela do Sul, Panamá."], ["Cap. Brandão", "Bom trabalho, Meridiano. Voltem à base."]] } ] }
+  ]
+}

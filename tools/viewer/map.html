@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden}canvas{width:100%;height:100%;display:block}</style></head>
+<body><canvas id="c"></canvas><script type="module">
+import * as THREE from 'three';
+import { GameRenderer } from '/src/render/Renderer.js';
+import { World } from '/src/world/World.js';
+const q = new URLSearchParams(location.search);
+window.__ZQ_TEST = true;
+const gr = new GameRenderer(document.getElementById('c'));
+const { MAPS } = await import('/src/maps/index.js'); const def = MAPS[q.get('map') || 'usina'];
+const t0 = performance.now();
+const w = await World.load(def, gr, (p, s) => console.log('load', p.toFixed(2), s));
+const cam = gr.camera; const pos = (q.get('pos') || def.preview.pos.join(',')).split(',').map(Number), look = (q.get('look') || def.preview.look.join(',')).split(',').map(Number);
+cam.position.set(...pos); cam.lookAt(...look);
+if (q.get('nav')) { const h = w.nav.debugMesh(); if (h) gr.scene.add(h); }
+if (q.get('top')) { const s = 60; const o = new THREE.OrthographicCamera(-s*cam.aspect, s*cam.aspect, s, -s, 1, 400); o.position.set(0, 150, 0); o.up.set(0,0,-1); o.lookAt(0,0,0); gr.renderPass.camera = o; }
+gr.render(); gr.render();
+console.log("shadow", !!gr.sun.shadow.map, gr.renderer.shadowMap.enabled, gr.sun.castShadow, gr.sun.position.toArray().map(v=>v.toFixed(1)).join(","), gr.sun.target.position.toArray().join(","));
+const info = [`load ${(performance.now()-t0).toFixed(0)}ms`, `calls ${gr.renderer.info.render.calls} tris ${gr.renderer.info.render.triangles}`, `nav ${w.nav.ok}`];
+if (q.get('radar')) { document.body.append(w.radar.canvas); w.radar.canvas.style.cssText='position:fixed;left:0;top:0;width:400px'; }
+window.__info = info; window.__done = true;
+</script></body></html>

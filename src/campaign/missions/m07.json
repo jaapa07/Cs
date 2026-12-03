@@ -1,0 +1,35 @@
+{
+  "id": "m07", "name": "Queda Livre", "location": "Plataforma Albatroz", "map": "plataforma", "music": "action",
+  "briefing": [
+    "A Plataforma Albatroz virou o depósito final da Maré Negra. O helicóptero que vai levar a última ogiva até a costa está no heliponto.",
+    "Sabote o transporte: abra as três válvulas de alívio da plataforma para inutilizar o abastecimento e o heliponto.",
+    "Depois disso, tudo aqui vai pegar fogo. Corra para a balsa de fuga."
+  ],
+  "debrief": ["O helicóptero não decola. Mas Arraia, o líder da Maré Negra, já estava em terra: a ogiva principal está na Base Costeira Meridiano, apontada para a capital."],
+  "tips": "Os níveis são ligados por escadas externas. Cuidado com as bordas: a queda no mar é fatal.",
+  "player": { "loadout": ["r_falcon", "p_tiger", "he", "flash", "smoke"], "armor": 100, "helmet": true },
+  "squad": [ { "name": "Cabo Ramos", "weapon": "r_eagle" }, { "name": "Sd. Vieira", "weapon": "s_wasp" } ],
+  "stars": { "time": 420, "timeLabel": "em até 7 min", "accuracy": 0.3 },
+  "objectives": [
+    { "id": "v1", "type": "interact", "target": "valvula1", "text": "Abra a válvula de alívio do convés" },
+    { "id": "v2", "type": "interact", "target": "valvula2", "text": "Abra a válvula junto aos tanques" },
+    { "id": "v3", "type": "interact", "target": "valvula3", "text": "Sabote o abastecimento do heliponto" },
+    { "id": "fuga", "type": "extract", "zone": "balsa", "text": "Chegue à balsa de fuga" }
+  ],
+  "interactables": [
+    { "id": "valvula1", "point": "valvula1", "model": "models/props/cp_lever.glb", "size": 0.6, "duration": 3, "label": "abrir a válvula" },
+    { "id": "valvula2", "point": "valvula2", "model": "models/props/cp_lever.glb", "size": 0.6, "duration": 3, "label": "abrir a válvula" },
+    { "id": "valvula3", "point": "valvula3", "model": "models/props/sv_gascan.glb", "size": 0.6, "duration": 4, "label": "sabotar o abastecimento" }
+  ],
+  "groups": {
+    "conves": [ { "point": "p1" }, { "point": "p2", "weapon": "sg_bull" }, { "point": "p9", "weapon": "s_wasp" }, { "point": "p3", "grenades": ["he"] } ],
+    "alto": [ { "point": "p4", "weapon": "sn_hawk" }, { "point": "p5" }, { "point": "p6", "weapon": "s_mole" }, { "point": "p10" } ],
+    "heli": [ { "point": "p7", "heavy": true, "weapon": "m_rhino" }, { "point": "p8", "weapon": "r_falcon" } ],
+    "fuga": [ { "point": "p2", "hunt": true }, { "point": "p9", "hunt": true, "weapon": "sg_bull" }, { "point": "p1", "hunt": true } ]
+  },
+  "triggers": [
+    { "on": "start", "actions": [ { "spawn": "conves" }, { "spawn": "alto" }, { "say": [["Cap. Brandão", "Albatroz à vista. Três válvulas, depois balsa. Sem heroísmo."], ["Sgt. Lia Moraes", "Meridiano, subindo."]] } ] },
+    { "on": "complete:v2", "actions": [ { "checkpoint": "Tanques" }, { "spawn": "heli" }, { "say": [["Cabo Ramos", "Heliponto lá em cima. Tem gente armada guardando o helicóptero."]] } ] },
+    { "on": "complete:v3", "actions": [ { "explode": "valvula2" }, { "spawn": "fuga" }, { "music": "action" }, { "say": [["Sgt. Lia Moraes", "Plataforma comprometida! Todos para a balsa!"]] } ] }
+  ]
+}

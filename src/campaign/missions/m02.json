@@ -1,0 +1,32 @@
+{
+  "id": "m02", "name": "Silêncio na Doca", "location": "Porto de Itaquara — noite", "map": "porto_noite", "music": "calm",
+  "briefing": [
+    "O Estrela do Sul zarpa à meia-noite. Se a Maré Negra perceber que foi descoberta, as ogivas somem no oceano.",
+    "Infiltre-se sozinha pelo cais, suba no cargueiro e instale um rastreador no contêiner marcado. Use a faca e a pistola com supressor.",
+    "Evite ser vista. Se o alarme soar, o navio parte com reforços a bordo."
+  ],
+  "debrief": ["O rastreador transmite. O Estrela do Sul não vai para o Panamá: o sinal desvia para o norte, rumo à capital.", "Há outra carga em trânsito, desta vez por trem."],
+  "tips": "Andar (Shift) e agachar (Ctrl) reduzem o barulho e a chance de ser vista. A pistola com supressor quase não faz ruído.",
+  "player": { "loadout": ["p_guard", "smoke", "decoy"], "armor": 50, "helmet": false, "suppressed": true, "ammoMult": 3 },
+  "squad": [],
+  "stealth": { "detectTime": 1.6, "failOnAlarm": false },
+  "stars": { "time": 420, "timeLabel": "em até 7 min", "accuracy": 0.4, "noAlarm": true },
+  "objectives": [
+    { "id": "cais", "type": "reach", "zone": "cais", "text": "Chegue ao cais sem ser detectada" },
+    { "id": "navio", "type": "reach", "zone": "navio", "text": "Suba no cargueiro Estrela do Sul" },
+    { "id": "rastreador", "type": "interact", "target": "rastreador", "text": "Instale o rastreador no contêiner marcado" },
+    { "id": "fuga", "type": "extract", "zone": "extracao", "text": "Saia pelo portão leste" }
+  ],
+  "interactables": [ { "id": "rastreador", "point": "rastreador", "model": "models/props/sv_radio.glb", "size": 0.35, "duration": 4, "label": "instalar o rastreador" } ],
+  "groups": {
+    "guardas": [ { "point": "g2", "patrol": ["g2", "g4", "g5", "g4"], "weapon": "r_falcon" }, { "point": "g3", "patrol": ["g3", "g1", "g3"], "weapon": "s_wasp" }, { "point": "s1", "look": "cais", "weapon": "r_lynx" }, { "point": "s2", "patrol": ["s2", "s3", "s2"] } ],
+    "navio": [ { "point": "s5", "patrol": ["s5", "s6"], "weapon": "s_mole" }, { "point": "s6", "look": "rampa_navio" } ],
+    "reforcos": [ { "point": "s3", "hunt": true }, { "point": "s4", "hunt": true, "weapon": "sg_bull" }, { "point": "w2", "hunt": true }, { "point": "g6", "hunt": true } ]
+  },
+  "triggers": [
+    { "on": "start", "actions": [ { "spawn": "guardas" }, { "spawn": "navio" }, { "say": [["Cap. Brandão", "Lia, você está sozinha nesta. Silêncio total. Se for vista, aborte para o portão leste."], ["Sgt. Lia Moraes", "Copiado. Entrando nas sombras."]] } ] },
+    { "on": "alarm", "actions": [ { "spawn": "reforcos" }, { "music": "action" }, { "say": [["Cap. Brandão", "Fomos descobertos! Termine o serviço e saia daí!"]] } ] },
+    { "on": "complete:navio", "actions": [ { "checkpoint": "Convés" } ] },
+    { "on": "interact:rastreador", "actions": [ { "say": [["Sgt. Lia Moraes", "Rastreador ativo. Saindo pelo leste."]] } ] }
+  ]
+}

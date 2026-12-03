@@ -1,0 +1,41 @@
+{
+ "primeiro_carregamento_MB": 7.3,
+ "bomba_5v5_usina": {
+  "cpu_media_ms": 1.23,
+  "cpu_p95_ms": 2.1,
+  "draw_calls": 493,
+  "triangulos": 240890,
+  "geometrias": 277,
+  "texturas": 241,
+  "render_swiftshader_ms": 6,
+  "heap_MB": 92,
+  "carregamento_s": 9.6
+ },
+ "tdm_8v8_terminal": {
+  "cpu_media_ms": 2.12,
+  "cpu_p95_ms": 3.3,
+  "draw_calls": 722,
+  "triangulos": 366406,
+  "geometrias": 331,
+  "texturas": 493,
+  "render_swiftshader_ms": 35,
+  "heap_MB": 89,
+  "carregamento_s": 4.2
+ },
+ "bomba_5v5_favela": {
+  "cpu_media_ms": 1.2,
+  "cpu_p95_ms": 2,
+  "draw_calls": 588,
+  "triangulos": 316294,
+  "geometrias": 418,
+  "texturas": 661,
+  "render_swiftshader_ms": 11,
+  "heap_MB": 125,
+  "carregamento_s": 4.0
+ },
+ "apos_3_partidas": {
+  "geometrias_no_menu": 397,
+  "texturas_no_menu": 712,
+  "heap_MB": 85
+ }
+}

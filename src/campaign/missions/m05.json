@@ -1,0 +1,25 @@
+{
+  "id": "m05", "name": "Olho do Gavião", "location": "Telhados do Centro", "map": "telhados", "music": "tense",
+  "briefing": [
+    "Seu esquadrão precisa atravessar a Rua do Comércio a pé para alcançar o esconderijo da Maré Negra no fim da rua.",
+    "Você fica nas lajes com a Condor. Cubra o avanço: atiradores aparecem nas janelas e nos telhados do outro lado.",
+    "Se o esquadrão cair, a operação acaba."
+  ],
+  "debrief": ["O esquadrão chegou ao esconderijo. Dentro, plantas da Usina São Jorge e a palavra 'Espelho' circulada em vermelho.", "A Maré Negra quer usar a usina como antena para o pulso."],
+  "tips": "Botão direito ativa a luneta (dois níveis na Condor). Prenda a respiração: fique parada para máxima precisão.",
+  "player": { "loadout": ["sn_condor", "p_tiger"], "armor": 100, "helmet": true, "ammoMult": 4 },
+  "squad": [ { "name": "Cabo Ramos", "weapon": "r_eagle", "hp": 220 }, { "name": "Sd. Vieira", "weapon": "s_wasp", "hp": 220 }, { "name": "Ten. Okada", "weapon": "r_eagle", "hp": 220 } ],
+  "escortRoute": ["r1", "r2", "r3", "r4", "r5", "r6"],
+  "stars": { "time": 300, "timeLabel": "em até 5 min", "accuracy": 0.45 },
+  "objectives": [ { "id": "escolta", "type": "escort", "point": "r6", "text": "Cubra o esquadrão até o fim da Rua do Comércio" } ],
+  "groups": {
+    "onda1": [ { "point": "x1", "weapon": "r_lynx" }, { "point": "x2" }, { "point": "x3", "weapon": "sn_hawk" } ],
+    "onda2": [ { "point": "x4" }, { "point": "x5", "weapon": "r_falcon" }, { "point": "x6", "weapon": "s_wasp" } ],
+    "onda3": [ { "point": "x7", "weapon": "sg_bull" }, { "point": "x8" }, { "point": "x9", "weapon": "sn_hawk" }, { "point": "x10", "heavy": true, "weapon": "m_rhino" } ]
+  },
+  "triggers": [
+    { "on": "start", "actions": [ { "spawn": "onda1" }, { "say": [["Ten. Okada", "Esquadrão na rua. Lia, estamos nas suas mãos."], ["Sgt. Lia Moraes", "Tenho vocês na mira. Andem."]] } ] },
+    { "on": "timer:35", "actions": [ { "spawn": "onda2" }, { "say": [["Cabo Ramos", "Janelas à direita!"]] } ] },
+    { "on": "timer:80", "actions": [ { "spawn": "onda3" }, { "checkpoint": "Meio da rua" }, { "say": [["Cap. Brandão", "Pesado no fim da rua. Derrube-o antes que ele trave o avanço."]] } ] }
+  ]
+}

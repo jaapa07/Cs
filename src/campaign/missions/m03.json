@@ -1,0 +1,29 @@
+{
+  "id": "m03", "name": "Bairro Alto", "location": "Favela do Mirante", "map": "favela", "music": "action",
+  "briefing": [
+    "A Maré Negra usa o Morro do Mirante como rota de fuga. Hoje, homens armados invadiram três pontos da comunidade para fazer moradores de escudo.",
+    "Sua equipe deve proteger os civis em cada ponto: a quadra, os becos do meio e a laje do mirante.",
+    "Atire com cuidado. Cada morador ferido pesa na avaliação da operação."
+  ],
+  "debrief": ["Os moradores estão seguros. Um dos invasores capturados confessou: a próxima entrega acontece na Estação Luz do Norte, com cargas armadas nos trilhos."],
+  "tips": "Os civis ficam abaixados. Use Q para mandar o esquadrão avançar ou segurar posições.",
+  "player": { "loadout": ["r_eagle", "p_guard", "flash", "flash", "smoke"], "armor": 100, "helmet": true },
+  "squad": [ { "name": "Cabo Ramos", "weapon": "r_eagle" }, { "name": "Sd. Vieira", "weapon": "s_wasp" }, { "name": "Ten. Okada", "weapon": "sn_hawk" } ],
+  "civilians": [ { "id": "c1", "point": "c_a1" }, { "id": "c2", "point": "c_a2" }, { "id": "c3", "point": "c_m1" }, { "id": "c4", "point": "c_m2" }, { "id": "c5", "point": "c_b1" }, { "id": "c6", "point": "c_b2" } ],
+  "stars": { "time": 480, "timeLabel": "em até 8 min", "accuracy": 0.3 },
+  "objectives": [
+    { "id": "quadra", "type": "protect", "group": "quadra", "civs": ["c1", "c2"], "min": 1, "text": "Proteja os moradores na quadra" },
+    { "id": "becos", "type": "protect", "group": "becos", "civs": ["c3", "c4"], "min": 1, "text": "Proteja os moradores nos becos do meio" },
+    { "id": "laje", "type": "protect", "group": "laje", "civs": ["c5", "c6"], "min": 1, "text": "Proteja os moradores na laje do mirante" }
+  ],
+  "groups": {
+    "quadra": [ { "point": "e_a1" }, { "point": "e_a2", "weapon": "s_mole" }, { "point": "e_a3" } ],
+    "becos": [ { "point": "e_m1", "weapon": "sg_bull" }, { "point": "e_m2" }, { "point": "e_m3", "weapon": "s_wasp" } ],
+    "laje": [ { "point": "e_b1", "weapon": "sn_hawk" }, { "point": "e_b2" }, { "point": "e_b3", "weapon": "r_falcon", "grenades": ["molotov"] }, { "point": "e_b4", "heavy": true, "weapon": "m_rhino" } ]
+  },
+  "triggers": [
+    { "on": "start", "actions": [ { "spawn": "quadra" }, { "say": [["Cap. Brandão", "Três pontos com reféns. Comecem pela quadra, a oeste da escadaria."], ["Sgt. Lia Moraes", "Meridiano, comigo. Ninguém atira perto dos moradores."]] } ] },
+    { "on": "complete:quadra", "actions": [ { "checkpoint": "Quadra" }, { "spawn": "becos" }, { "say": [["Ten. Okada", "Movimento nos becos do meio!"]] } ] },
+    { "on": "complete:becos", "actions": [ { "checkpoint": "Becos" }, { "spawn": "laje" }, { "say": [["Cap. Brandão", "Último grupo na laje do mirante. Tem um pesado com metralhadora."]] } ] }
+  ]
+}
