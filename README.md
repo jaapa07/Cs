@@ -1,6 +1,6 @@
 # ZONA QUENTE
 
-**Jogar no navegador:** https://jaapa07.github.io/cs/
+**Jogar no navegador:** https://jaapa07.github.io/Cs/
 
 A cada push na `main`, o GitHub Actions roda os testes unitários, valida os assets, gera a build e publica no GitHub Pages (`.github/workflows/pages.yml`).
 
