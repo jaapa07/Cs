@@ -51,7 +51,7 @@ export class Effects {
     this.tracers = []; this.ti = 0;
     for (let i = 0; i < 24; i++) { const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]); const l = new THREE.Line(g, new THREE.LineBasicMaterial({ color: '#ffe2a6', transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false })); l.visible = false; l.frustumCulled = false; scene.add(l); this.tracers.push({ l, life: 0 }); }
     // luzes de clarão reutilizáveis
-    this.flashLights = []; for (let i = 0; i < 3; i++) { const p = new THREE.PointLight('#ffb35c', 0, 7, 2); scene.add(p); this.flashLights.push({ p, life: 0 }); }
+    this.flashLights = []; for (let i = 0; i < 4; i++) { const p = new THREE.PointLight('#ffb35c', 0, 8, 2); scene.add(p); this.flashLights.push({ p, life: 0 }); }
     this.fli = 0;
     // fumaças volumétricas (para granadas) e fogo
     this.smokes = []; this.fires = [];
@@ -62,21 +62,31 @@ export class Effects {
     p.s.position.copy(pos); p.s.scale.setScalar(size); p.s.visible = true; p.vel.copy(vel ?? new THREE.Vector3()); p.life = p.max = life; p.grav = grav; p.grow = grow; p.size = size; p.fade = opacity;
   }
   flashLight(pos, intensity = 6, color = '#ffb35c', dur = 0.05) { const f = this.flashLights[this.fli]; this.fli = (this.fli + 1) % this.flashLights.length; f.p.position.copy(pos); f.p.color.set(color); f.p.intensity = intensity; f.life = dur; f.max = dur; f.base = intensity; }
-  muzzle(pos, dir, big = false) {
-    this.emit(this.tex.flash, pos.clone().addScaledVector(dir, 0.05), { size: big ? 0.45 : 0.3, life: 0.05, rot: Math.random() * 6 });
-    this.emit(this.tex.smoke, pos, { vel: dir.clone().multiplyScalar(0.6).add(new THREE.Vector3(0, 0.3, 0)), size: 0.15, grow: 1.2, life: 0.6, additive: false, opacity: 0.25, color: '#cfcfcf' });
-    this.flashLight(pos, big ? 8 : 5);
+  /** firstPerson: o clarão em si é desenhado pelo viewmodel; aqui ficam só a luz no cenário e a fumaça. */
+  muzzle(pos, dir, big = false, firstPerson = false) {
+    if (!firstPerson) {
+      this.emit(this.tex.flash, pos.clone().addScaledVector(dir, 0.08), { size: big ? 0.6 : 0.4, life: 0.045, rot: Math.random() * 6 });
+      this.emit(this.tex.flash, pos.clone().addScaledVector(dir, 0.25), { size: big ? 0.35 : 0.22, life: 0.035, rot: Math.random() * 6, color: '#ffc070' });
+    }
+    this.emit(this.tex.smoke, pos.clone().addScaledVector(dir, 0.1), { vel: dir.clone().multiplyScalar(0.9).add(new THREE.Vector3(0, 0.35, 0)), size: big ? 0.2 : 0.12, grow: 2.2, life: 0.9, additive: false, opacity: firstPerson ? 0.12 : 0.22, color: '#d4d2cc' });
+    this.flashLight(pos.clone().addScaledVector(dir, 0.3), big ? 10 : 6, '#ffb35c', 0.06);
   }
   impact(hit, { blood = false } = {}) {
     const n = hit.normal ?? new THREE.Vector3(0, 1, 0);
     if (blood) {
+      this.emit(this.tex.smoke, hit.point, { vel: n.clone().multiplyScalar(0.6), size: 0.18, grow: 1.8, life: 0.4, additive: false, opacity: 0.5, color: '#7a1410' });
       for (let i = 0; i < 6; i++) this.emit(this.tex.dust, hit.point, { vel: n.clone().multiplyScalar(rand(0.5, 2)).add(new THREE.Vector3(rand(-1, 1), rand(0, 1.5), rand(-1, 1))), size: rand(0.04, 0.09), life: 0.35, grav: 9, color: '#6a0c08', additive: false, opacity: 0.9 });
       return;
     }
     const col = SURF_PARTICLE[hit.surf] ?? '#999';
     const metal = hit.surf === 'metal';
+    // lascas: pedaços escuros que voam e caem (dão peso ao impacto)
+    if (hit.surf !== 'glass' && hit.surf !== 'water') for (let i = 0; i < (metal ? 2 : 5); i++) this.emit(this.tex.dust, hit.point.clone().addScaledVector(n, 0.02), { vel: n.clone().multiplyScalar(rand(2, 5)).add(new THREE.Vector3(rand(-2, 2), rand(0.5, 3), rand(-2, 2))), size: rand(0.02, 0.04), life: rand(0.5, 0.8), grav: 14, color: new THREE.Color(col).multiplyScalar(0.55).getStyle(), additive: false, opacity: 1 });
+    if (metal) for (let i = 0; i < 6; i++) this.emit(this.tex.spark, hit.point, { vel: n.clone().multiplyScalar(rand(4, 9)).add(new THREE.Vector3(rand(-4, 4), rand(1, 5), rand(-4, 4))), size: rand(0.015, 0.03), life: rand(0.2, 0.45), grav: 18, color: '#ffe0a0' });
+    if (metal) this.flashLight(hit.point.clone().addScaledVector(n, 0.15), 2.5, '#ffcc80', 0.05);
     for (let i = 0; i < (metal ? 7 : 4); i++) this.emit(metal ? this.tex.spark : this.tex.dust, hit.point, { vel: n.clone().multiplyScalar(rand(1, 4)).add(new THREE.Vector3(rand(-1.5, 1.5), rand(0, 2), rand(-1.5, 1.5))), size: metal ? rand(0.03, 0.06) : rand(0.05, 0.12), life: metal ? 0.25 : 0.5, grav: metal ? 12 : 4, color: col, additive: metal, opacity: metal ? 1 : 0.7 });
-    this.emit(this.tex.smoke, hit.point.clone().addScaledVector(n, 0.05), { vel: n.clone().multiplyScalar(0.4), size: 0.15, grow: 1.6, life: 0.8, additive: false, opacity: 0.35, color: col });
+    this.emit(this.tex.smoke, hit.point.clone().addScaledVector(n, 0.05), { vel: n.clone().multiplyScalar(0.5), size: 0.16, grow: 2.2, life: 1.0, additive: false, opacity: 0.4, color: col });
+    this.emit(this.tex.smoke, hit.point.clone().addScaledVector(n, 0.1), { vel: n.clone().multiplyScalar(1.4).add(new THREE.Vector3(0, 0.3, 0)), size: 0.1, grow: 3, life: 0.6, additive: false, opacity: 0.3, color: col });
     this.decal(hit.point, n, hit.surf === 'metal' ? 'metal' : hit.surf === 'wood' ? 'wood' : hit.surf === 'glass' ? 'glass' : 'concrete', hit.surf === 'glass' ? 0.12 : 0.07);
   }
   decal(point, normal, kind = 'concrete', size = 0.07) {

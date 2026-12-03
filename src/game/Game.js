@@ -54,7 +54,7 @@ export class Game {
   fireBullets(shooter, origin, aimDir, def, { spread, recYaw = 0, recPitch = 0 }) {
     const pellets = def.pellets ?? 1;
     const muzzle = shooter.isPlayer && this.viewmodelMuzzle ? this.viewmodelMuzzle() : (shooter.model?.weapon ? shooter.model.weapon.localToWorld(shooter.model.weapon.userData.muzzle?.clone() ?? new THREE.Vector3()) : origin);
-    this.effects.muzzle(muzzle, aimDir, def.heavy || def.sound === 'shotgun');
+    this.effects.muzzle(muzzle, aimDir, def.heavy || def.sound === 'shotgun' || def.sound === 'sniper', shooter.isPlayer);
     const silent = shooter.suppressed && def.slot === 'secondary';
     if (silent) this.audio.play('pin', shooter.isPlayer ? null : shooter.eye, { volume: 0.5, rate: 0.35 }); else this.audio.shot(def, shooter.eye, shooter.isPlayer);
     this.noise(shooter.eye, silent ? 6 : def.scope ? 70 : 55, shooter, 'shot');
@@ -309,6 +309,7 @@ export class Game {
   }
   after(sec, fn) { this.timers.push({ t: sec, fn }); }
   dispose() {
+    this.gr.hurt = 0;
     this.disposed = true;
     this.clearPickups(); this.effects.dispose();
     for (const a of this.actors) a.model?.dispose(); this.actors = [];

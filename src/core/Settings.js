@@ -11,7 +11,7 @@ export const DEFAULT_BINDINGS = {
 };
 
 export const QUALITY_PRESETS = {
-  baixo: { pixelRatio: 0.75, shadows: false, shadowSize: 0, aa: false, bloom: false, ao: false, drawDistance: 140, lod: 0, decals: 60, particles: 0.5 },
+  baixo: { pixelRatio: 0.75, shadows: false, shadowSize: 0, aa: false, bloom: false, ao: false, drawDistance: 140, lod: 0, decals: 60, particles: 0.5, lowEnd: true },
   medio: { pixelRatio: 1.0, shadows: true, shadowSize: 1024, aa: true, bloom: false, ao: false, drawDistance: 220, lod: 1, decals: 120, particles: 0.8 },
   alto: { pixelRatio: 1.0, shadows: true, shadowSize: 2048, aa: true, bloom: true, ao: false, drawDistance: 320, lod: 2, decals: 200, particles: 1 },
   ultra: { pixelRatio: 2.0, shadows: true, shadowSize: 4096, aa: true, bloom: true, ao: true, drawDistance: 420, lod: 2, decals: 300, particles: 1 },

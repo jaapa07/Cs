@@ -123,7 +123,11 @@ table.tbl tr.dead td { opacity: .45; }
 #crosshair i { position: absolute; background: var(--ch-color, #4dff7a); box-shadow: 0 0 0 1px rgba(0, 0, 0, var(--ch-outline, .6)); }
 #hitmarker { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; opacity: 0; }
 #hitmarker i { position: absolute; width: 9px; height: 2px; background: #fff; top: 12px; }
-#hitmarker.kill i { background: var(--bad); }
+#hitmarker.kill i { background: var(--bad); width: 12px; height: 3px; }
+#hitmarker.head i { background: #ffd24a; }
+#hitmarker i { box-shadow: 0 0 2px rgba(0,0,0,.8); }
+#hitmarker.pop { animation: hm-pop .22s ease-out; }
+@keyframes hm-pop { 0% { transform: scale(1.6); } 100% { transform: scale(1); } }
 #hitmarker i:nth-child(1) { left: -2px; transform: rotate(45deg) translateX(-5px); } #hitmarker i:nth-child(2) { right: -2px; transform: rotate(-45deg) translateX(5px); }
 #hitmarker i:nth-child(3) { left: -2px; transform: rotate(-45deg) translateX(-5px); top: 12px; } #hitmarker i:nth-child(4) { right: -2px; transform: rotate(45deg) translateX(5px); }
 #h-dmg { position: absolute; inset: 0; }

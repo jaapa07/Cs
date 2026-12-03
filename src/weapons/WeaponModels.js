@@ -5,6 +5,19 @@ import { SKINS } from '../core/Progression.js';
 
 const protoCache = new Map();
 
+/** Textura de desgaste (riscos e manchas) usada como roughnessMap: tira o aspecto de plástico liso das armas. */
+let wearTex = null;
+function wearTexture() {
+  if (wearTex) return wearTex;
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#b4b4b4'; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 2600; i++) { const v = 140 + Math.random() * 90 | 0; g.fillStyle = `rgba(${v},${v},${v},0.25)`; g.fillRect(Math.random() * 256, Math.random() * 256, 2 + Math.random() * 6, 2 + Math.random() * 6); }
+  g.lineWidth = 0.7;
+  for (let i = 0; i < 160; i++) { const v = 60 + Math.random() * 70 | 0; g.strokeStyle = `rgba(${v},${v},${v},0.55)`; g.beginPath(); const x = Math.random() * 256, y = Math.random() * 256, a = Math.random() * 6.28, l = 6 + Math.random() * 26; g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+  wearTex = new THREE.CanvasTexture(c); wearTex.wrapS = wearTex.wrapT = THREE.RepeatWrapping; wearTex.repeat.set(3, 3);
+  return wearTex;
+}
+
 /**
  * Constrói um protótipo da arma normalizado: origem na empunhadura, cano para −Z, +Y para cima.
  * userData: muzzle (Vector3), fore (Vector3|null), length, height, magazine (Object3D|null)
@@ -25,7 +38,9 @@ export async function weaponPrototype(id, skinId = 'padrao') {
         const tint = def.tint?.[m.name] ?? def.tint?.['*'];
         if (tint) n.color.set(tint);
         if (skin && /Main|White/.test(m.name)) n.color.set(m.name === 'Main' ? skin[0] : skin[1]);
-        n.metalness = Math.max(n.metalness, 0.35); n.roughness = Math.min(n.roughness, 0.55); n.envMapIntensity = 0.9;
+        const polymer = /Main|Wood/.test(m.name);
+        n.metalness = polymer ? 0.05 : 0.4; n.roughness = polymer ? 0.8 : 0.6; n.roughnessMap = wearTexture(); n.envMapIntensity = polymer ? 0.3 : 0.4;
+        if (!polymer && n.color.getHSL({}).l > 0.12) n.color.multiplyScalar(0.75); // metal claro demais vira cinza "lavado" sob o céu
         return n;
       });
       if (o.material.length === 1) o.material = o.material[0];

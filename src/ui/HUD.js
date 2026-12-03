@@ -51,7 +51,7 @@ export class HUD {
   bind(game) {
     this.game = game; const ev = game.events;
     ev.on('kill', k => this.killfeed(k));
-    ev.on('hitmarker', h => { const m = $('hitmarker'); m.className = h.kill ? 'kill' : ''; m.style.opacity = 1; this.hitT = 0.25; game.audio.play(h.zone === 'head' ? 'headshot' : 'hitmarker', null, { bus: 'ui', volume: h.zone === 'head' ? 0.35 : 0.25 }); });
+    ev.on('hitmarker', h => { const m = $('hitmarker'); m.className = ''; void m.offsetWidth; m.className = (h.kill ? 'kill ' : '') + (h.zone === 'head' ? 'head ' : '') + 'pop'; m.style.opacity = 1; this.hitT = 0.25; game.audio.play(h.zone === 'head' ? 'headshot' : 'hitmarker', null, { bus: 'ui', volume: h.zone === 'head' ? 0.35 : 0.25 }); if (h.kill) game.audio.play('killconfirm', null, { bus: 'ui', volume: 0.3, delay: 0.05 }); });
     ev.on('playerHurt', (info) => this.damageIndicator(info));
     ev.on('flashed', d => { this.flashT = d; this.flashMax = d; if (!Settings.data.accessibility.reduceFlashes) game.audio.play('ring', null, { volume: 0.4 * Math.min(1, d / 3), bus: 'sfx' }); });
     ev.on('announce', a => this.center(a.title, a.sub, a.kind, 3));

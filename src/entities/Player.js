@@ -14,17 +14,21 @@ export class Player extends Actor {
     this.punch = new THREE.Vector2(); this.shake = 0; this.shakeNoise = new Noise1D(9); this.bobT = 0; this.headBob = 0;
     this.grenadeHold = 0; this.grenadeIndex = 0; this.useHeld = false; this.freeze = false; this.camOffset = 0;
     game.events.on('shake', k => { this.shake = Math.min(1.5, this.shake + k); });
+    this.fovKick = 0; this.sinceFire = 9;
+    // levar tiro: a mira "tranca" (aim punch) e a tela treme um pouco
+    game.events.on('playerHurt', (info, real) => { if (!(real > 0)) return; const k = Math.min(1, real / 40); this.punch.y += 1.2 + 2.2 * k; this.punch.x += (Math.random() - 0.5) * 2.4 * k; this.shake = Math.min(1.5, this.shake + 0.25 + 0.35 * k); this.hurtFlash = Math.min(1, (this.hurtFlash ?? 0) + 0.35 + 0.4 * k); });
     game.viewmodelMuzzle = () => this.viewmodel.muzzleWorld() ?? this.eye;
     this.onWeaponChange = () => { this.syncViewmodel(); game.refreshHeldModel(this); this.game.audio.play('equip', null, { volume: 0.35 }); };
     this.onFired = (rx, ry, def) => {
       const k = def.recoil.kick ?? 1;
       this.punch.x += rx * 0.5 * 0.5; this.punch.y += ry * 0.5 * 0.55 + 0.25 * k;
       this.viewmodel.onFire(k);
+      this.fovKick = Math.min(3, this.fovKick + 0.55 * Math.min(2.5, k)); this.sinceFire = 0;
     };
     this.onReload = () => this.viewmodel.onReload(this.weapon.def.shellReload ? this.weapon.def.reloadTime : this.weapon.def.reloadTime);
     this.onSpawn = () => { this.syncViewmodel(); this.punch.set(0, 0); };
   }
-  die(info) { super.die(info); if (this.model) this.model.root.visible = true; this.game.app?.input?.simulated?.clear?.(); }
+  die(info) { super.die(info); this.hurtFlash = 0; this.game.gr.hurt = 0; if (this.model) this.model.root.visible = true; this.game.app?.input?.simulated?.clear?.(); }
   get autoReload() { return Settings.data.gameplay.autoReload; }
   syncViewmodel() {
     if (this.current === 'grenade') this.viewmodel.setItem('grenade', this.grenades[this.grenadeIndex % Math.max(1, this.grenades.length)] ?? 'he');
@@ -84,9 +88,12 @@ export class Player extends Actor {
     this.camera.rotation.set(this.pitch + THREE.MathUtils.degToRad(this.punch.y) + sy, this.yaw + THREE.MathUtils.degToRad(this.punch.x) + sx, Math.sin(this.bobT) * 0.004 * bobOn, 'YXZ');
     const scoped = this.weapon?.scope > 0;
     const fovBase = Settings.data.video.fov; const zoom = scoped ? this.weapon.def.scope[this.weapon.scope - 1] : 1;
-    const targetFov = scoped ? 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(fovBase) / 2) / zoom)) : fovBase;
-    if (Math.abs(this.camera.fov - targetFov) > 0.05) { this.camera.fov = scoped ? targetFov : damp(this.camera.fov, targetFov, 20, dt); this.camera.updateProjectionMatrix(); }
-    this.viewmodel.update(dt, { lookDX: inp.mouse.dx, lookDY: inp.mouse.dy, speed01: Math.min(1, sp / MOVE.maxSpeed), onGround: this.motor.onGround, crouched: this.motor.crouching, scoped, reloading: this.weapon?.reloading > 0, bobScale: bobOn, planting: !!this.interacting });
+    this.fovKick = damp(this.fovKick, 0, 12, dt); this.sinceFire += dt;
+    this.hurtFlash = damp(this.hurtFlash ?? 0, 0, 3, dt);
+    g.gr.hurt = Math.min(1, this.hurtFlash + (this.hp < 35 ? (35 - this.hp) / 35 * 0.35 * (0.8 + 0.2 * Math.sin(g.time * 5)) : 0));
+    const targetFov = (scoped ? 0 : -this.fovKick) + (scoped ? 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(fovBase) / 2) / zoom)) : fovBase);
+    if (Math.abs(this.camera.fov - targetFov) > 0.05) { this.camera.fov = scoped ? targetFov : damp(this.camera.fov, targetFov, this.fovKick > 0.05 ? 40 : 20, dt); this.camera.updateProjectionMatrix(); }
+    this.viewmodel.update(dt, { lookDX: inp.mouse.dx, lookDY: inp.mouse.dy, speed01: Math.min(1, sp / MOVE.maxSpeed), onGround: this.motor.onGround, crouched: this.motor.crouching, scoped, reloading: this.weapon?.reloading > 0, bobScale: bobOn, planting: !!this.interacting, strafe: (this.motor.vel.x * Math.cos(this.yaw) - this.motor.vel.z * Math.sin(this.yaw)) / MOVE.maxSpeed, sprinting: sp > MOVE.maxSpeed * 0.85 && this.sinceFire > 0.4 });
     if (this.model) this.model.update(dt, { vel: this.motor.vel, yaw: this.yaw, pitch: this.pitch, crouched: this.motor.crouching, pos: this.pos });
   }
   surfaceBelow() { const h = this.game.world.collision.raycast(this.pos.clone().setY(this.pos.y + 0.3), new THREE.Vector3(0, -1, 0), 1); return h?.surf ?? 'concrete'; }

@@ -34,6 +34,10 @@ export class AudioSystem {
       this.master.connect(this.comp).connect(c.destination);
       this.bus = { sfx: c.createGain(), music: c.createGain(), voice: c.createGain(), ui: c.createGain() };
       for (const b of Object.values(this.bus)) b.connect(this.master);
+      // reverberação do ambiente (resposta ao impulso sintetizada): dá corpo e espaço aos disparos
+      this.verb = c.createConvolver(); this.verb.buffer = this.makeImpulse(1.8, 2.6);
+      this.verbIn = c.createGain(); this.verbIn.gain.value = 1; this.verbOut = c.createGain(); this.verbOut.gain.value = 0.55;
+      this.verbIn.connect(this.verb).connect(this.verbOut).connect(this.bus.sfx);
       this.applyVolumes();
       this.noiseBuf = this.makeNoise(2);
       this.loadAll();
@@ -51,6 +55,13 @@ export class AudioSystem {
     }));
     this.synthBank(); this.ready = true;
   }
+  makeImpulse(sec, decay) {
+    const c = this.ctx, n = Math.ceil(c.sampleRate * sec); const b = c.createBuffer(2, n, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); let lp = 0; for (let i = 0; i < n; i++) { const t = i / c.sampleRate; lp += ((Math.random() * 2 - 1) - lp) * (0.35 - 0.25 * t / sec); d[i] = lp * Math.pow(1 - i / n, decay) * (t < 0.012 ? t / 0.012 : 1); } }
+    return b;
+  }
+  /** Quanto de reverberação: espaços fechados soam maiores e mais longos. */
+  setReverb(amount = 0.55) { if (this.verbOut) this.verbOut.gain.value = amount; }
   makeNoise(sec) { const c = this.ctx; const b = c.createBuffer(1, c.sampleRate * sec, c.sampleRate); const d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return b; }
   /** Sons sintetizados offline para categorias sem gravação no acervo. */
   synthBank() {
@@ -81,6 +92,12 @@ export class AudioSystem {
     this.buffers.set('shell', make(0.25, (d, sr) => { for (let i = 0; i < d.length; i++) { const t = i / sr; d[i] = Math.sin(t * 2 * Math.PI * 4100) * Math.exp(-t * 25) * 0.5 + Math.sin(t * 2 * Math.PI * 6300) * Math.exp(-t * 35) * 0.3; } }));
     this.buffers.set('knife_hit', make(0.25, (d, sr) => { let lp = 0; for (let i = 0; i < d.length; i++) { const t = i / sr; lp += ((Math.random() * 2 - 1) - lp) * 0.3; d[i] = lp * Math.exp(-t * 25) + Math.sin(t * 2 * Math.PI * 300) * Math.exp(-t * 20) * 0.4; } }));
     this.buffers.set('glass', make(0.9, (d, sr) => { for (let i = 0; i < d.length; i++) { const t = i / sr; let s = 0; for (let k = 0; k < 5; k++) s += Math.sin(t * 2 * Math.PI * (2500 + k * 1370)) * Math.exp(-t * (6 + k * 3)) * (Math.random() < 0.5 ? 1 : 0.3); d[i] = s * 0.3 + (Math.random() * 2 - 1) * Math.exp(-t * 12) * 0.6; } }));
+    // camadas de disparo: soco grave, estalo supersônico, mecanismo
+    this.buffers.set('gun_thump', make(0.35, (d, sr) => { let ph = 0, lp = 0; for (let i = 0; i < d.length; i++) { const t = i / sr; const f = 40 + 110 * Math.exp(-t * 28); ph += 2 * Math.PI * f / sr; lp += ((Math.random() * 2 - 1) - lp) * 0.05; d[i] = (Math.sin(ph) * 1.0 + lp * 1.6) * Math.exp(-t * 11) * Math.min(1, t * 900); } }));
+    this.buffers.set('gun_crack', make(0.09, (d, sr) => { let prev = 0; for (let i = 0; i < d.length; i++) { const t = i / sr; const n = Math.random() * 2 - 1; d[i] = (n - prev * 0.9) * Math.exp(-t * 85); prev = n; } }));
+    this.buffers.set('gun_mech', make(0.12, (d, sr) => { for (let i = 0; i < d.length; i++) { const t = i / sr; const a = Math.exp(-t * 120), b = t > 0.045 ? Math.exp(-(t - 0.045) * 140) : 0; d[i] = (Math.random() * 2 - 1) * (a * 0.7 + b) * 0.6 + Math.sin(t * 2 * Math.PI * 2100) * (a + b) * 0.35; } }));
+    this.buffers.set('gun_tail', make(1.4, (d, sr) => { let lp = 0; for (let i = 0; i < d.length; i++) { const t = i / sr; lp += ((Math.random() * 2 - 1) - lp) * 0.025; d[i] = lp * Math.exp(-t * 3.2) * Math.min(1, t * 60); } }));
+    this.buffers.set('killconfirm', make(0.35, (d, sr) => { for (let i = 0; i < d.length; i++) { const t = i / sr; const f = t < 0.08 ? 880 : 1320; d[i] = (Math.sin(t * 2 * Math.PI * f) + 0.4 * Math.sin(t * 2 * Math.PI * f * 2)) * Math.exp(-(t < 0.08 ? t : t - 0.08) * 16) * 0.6; } }));
     // ambientes (laços)
     const loop = (sec, fn) => make(sec, fn);
     this.buffers.set('amb_wind', loop(6, (d, sr) => { let lp = 0, lp2 = 0; for (let i = 0; i < d.length; i++) { const t = i / sr; lp += ((Math.random() * 2 - 1) - lp) * 0.01; lp2 += (lp - lp2) * 0.05; d[i] = lp2 * (0.7 + 0.3 * Math.sin(t * 0.9)); } }));
@@ -103,7 +120,7 @@ export class AudioSystem {
   /**
    * Toca um som. pos: Vector3 (3D) ou null (2D). opts: volume, rate, bus, lowpass, refDistance, maxDistance.
    */
-  play(name, pos = null, { volume = 1, rate = 1, bus = 'sfx', lowpass = 0, ref = 4, max = 120, loop = false, delay = 0, occlude = true } = {}) {
+  play(name, pos = null, { volume = 1, rate = 1, bus = 'sfx', lowpass = 0, highpass = 0, ref = 4, max = 120, loop = false, delay = 0, occlude = true, verb = 0 } = {}) {
     if (!this.ctx || !this.ready || this.ctx.state !== 'running') return null;
     const buf = this.buffers.get(name); if (!buf) return null;
     if (this.voices > 48 && !loop) return null;
@@ -112,7 +129,9 @@ export class AudioSystem {
     let lp = lowpass;
     if (pos && occlude && this.world && pos.distanceTo(this.listenerPos) > 1.5 && !this.world.visible(this.listenerPos, pos)) { lp = lp ? Math.min(lp, 900) : 900; volume *= 0.55; }
     if (lp) { const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; node.connect(f); node = f; }
+    if (highpass) { const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = highpass; node.connect(f); node = f; }
     const g = c.createGain(); g.gain.value = volume; node.connect(g); node = g;
+    if (verb && this.verbIn) { const sg = c.createGain(); sg.gain.value = verb; g.connect(sg).connect(this.verbIn); }
     if (pos) { const p = c.createPanner(); p.panningModel = 'HRTF'; p.distanceModel = 'inverse'; p.refDistance = ref; p.maxDistance = max; p.rolloffFactor = 1.1; p.positionX.value = pos.x; p.positionY.value = pos.y; p.positionZ.value = pos.z; node.connect(p); node = p; }
     node.connect(this.bus[bus] ?? this.bus.sfx);
     this.voices++; src.onended = () => { this.voices--; };
@@ -121,17 +140,27 @@ export class AudioSystem {
   }
   ui(name) { return this.play(name, null, { bus: 'ui', volume: 0.6 }); }
 
-  /** Disparo: camadas próximas/distantes e identidade por arma. */
+  /** Disparo em camadas: gravação + soco grave + estalo + mecanismo + cauda, com reverberação e eco à distância. */
   shot(def, pos, isLocal) {
     const kind = def.sound === 'shotgun' ? 'rifle' : def.sound === 'knife' ? null : def.sound;
     if (!kind) return;
     const dist = pos ? pos.distanceTo(this.listenerPos) : 0; const far = dist > 35;
-    const rate = (def.pitch ?? 1) * rand(0.97, 1.03) * (def.sound === 'shotgun' ? 0.7 : 1);
-    const vol = isLocal ? 0.75 : Math.min(1, 1.2 - dist / 120);
-    this.play(kind, isLocal ? null : pos, { volume: vol, rate, lowpass: far ? 2200 : 0, ref: 8, max: 250 });
-    if (def.sound === 'shotgun') this.play('explosion', isLocal ? null : pos, { volume: vol * 0.25, rate: 3.2, ref: 6 });
-    if (def.heavy || def.sound === 'sniper') this.play('explosion', isLocal ? null : pos, { volume: vol * 0.15, rate: 2.4, ref: 6 });
-    if (isLocal && def.slot !== 'melee') this.play('shell', null, { volume: 0.15, rate: rand(0.9, 1.1), delay: 0.25 });
+    const rate = (def.pitch ?? 1) * rand(0.96, 1.04) * (def.sound === 'shotgun' ? 0.7 : 1);
+    const vol = isLocal ? 0.8 : Math.min(1, 1.25 - dist / 110);
+    const P = isLocal ? null : pos;
+    const weight = def.sound === 'sniper' ? 1.2 : def.sound === 'shotgun' ? 1.15 : def.heavy ? 1.0 : def.slot === 'secondary' ? 0.55 : 0.75;
+    this.play(kind, P, { volume: vol, rate, lowpass: far ? 1800 : 0, ref: 8, max: 260, verb: isLocal ? 0.35 : 0.5 });
+    if (!far) {
+      this.play('gun_thump', P, { volume: vol * 0.9 * weight, rate: rand(0.9, 1.1) * (def.slot === 'secondary' ? 1.3 : 1), ref: 6, max: 120, verb: 0.25 });
+      this.play('gun_crack', P, { volume: vol * (isLocal ? 0.35 : 0.5) * Math.min(1, weight + 0.2), rate: rand(0.85, 1.15), highpass: 1500, ref: 10, max: 160, verb: 0.4 });
+    }
+    if (isLocal) this.play('gun_mech', null, { volume: 0.22, rate: rand(0.9, 1.1) * (def.slot === 'secondary' ? 1.25 : 1) });
+    this.play('gun_tail', P, { volume: vol * 0.35 * weight, rate: rand(0.9, 1.1), lowpass: far ? 600 : 1400, ref: 10, max: 300, delay: 0.03, occlude: false });
+    // eco distante: tiros longe chegam abafados e com repetição
+    if (far) this.play(kind, pos, { volume: vol * 0.3, rate: rate * 0.97, lowpass: 700, ref: 8, max: 300, delay: 0.18 + dist / 900, occlude: false });
+    if (def.sound === 'shotgun') this.play('explosion', P, { volume: vol * 0.25, rate: 3.2, ref: 6 });
+    if (def.heavy || def.sound === 'sniper') this.play('explosion', P, { volume: vol * 0.15, rate: 2.4, ref: 6 });
+    if (isLocal && def.slot !== 'melee' && def.sound !== 'shotgun') this.play('shell', null, { volume: 0.13, rate: rand(0.85, 1.15), delay: rand(0.3, 0.5) });
   }
   footstep(surf, pos, isLocal, loud = 1) {
     let n = surf === 'metal' ? 'step_metal' : surf === 'wood' ? 'step_wood' : surf === 'grass' || surf === 'dirt' ? 'step_grass_' + Math.floor(Math.random() * 3) : 'step_path_' + Math.floor(Math.random() * 3);

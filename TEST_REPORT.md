@@ -97,3 +97,37 @@ O host de artefatos do Claude não serve arquivos `.glb`. Por isso a versão pub
 
 Contra essa build foram executados 8 testes de navegador, e **os 8 passaram** (6,0 min): inicialização e menus, Bomba competitivo, TDM e arena de snipers no Terminal, treino de mira, missões m03 e m08, celular.
 Os modelos em JSON ficam cerca de 33% maiores: 30 MB no total, contra 27 MB da `dist/`.
+
+## Versão 1.1: tiro, bots e visual (3/12/2026)
+
+Mudanças:
+- **Tiro:**
+  - recuo da arma com molas (volta com leve ultrapassagem) e "coice" de FOV;
+  - clarão no cano em primeira pessoa, com luz que ilumina mãos e arma;
+  - cápsulas ejetadas;
+  - impactos com lascas, faíscas e luz no metal;
+  - som em camadas: grave, estalo, mecanismo, cauda, reverberação e eco à distância;
+  - som de abate confirmado e marcador de acerto animado (amarelo na cabeça);
+  - mira "tranca" ao levar tiro, e as bordas da tela ficam vermelhas com vida baixa.
+- **Bots:**
+  - novo parâmetro `tactics` por dificuldade;
+  - procuram cobertura para recarregar ou quando feridos e depois voltam a espiar;
+  - param para atirar (contra-strafe);
+  - reagem a tiros de inimigos que não estavam vendo.
+- **Visual:**
+  - gradação de cor (contraste, saturação, split toning, vinheta, granulação);
+  - sombras suaves (PCFSoft);
+  - bloom ajustado;
+  - reflexo do céu reduzido, porque deixava armas e paredes "lavadas";
+  - desgaste (roughness) nas armas.
+
+Testes executados nesta versão:
+- **Unitários:** 48 de 48 passaram.
+- **Validação de assets:** OK.
+- **Navegador (Playwright):**
+  - todos os testes da suíte passaram, contra a build de produção, em duas execuções;
+  - na primeira, 8 de 8 passaram (5,3 min);
+  - na segunda, 14 de 14 passaram (5,4 min);
+  - o teste do Bomba competitivo entrou nos dois filtros e rodou duas vezes.
+
+Não medido: o FPS em GPU real continua sem medição, pelo mesmo motivo de antes.

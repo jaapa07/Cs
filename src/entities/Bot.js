@@ -23,7 +23,7 @@ export class Bot extends Actor {
     this.noiseX = new Noise1D(Math.random() * 99); this.noiseY = new Noise1D(Math.random() * 99);
     this.strafeDir = 1; this.strafeT = 0; this.burst = 0; this.burstPause = 0; this.task = null; this.state = 'idle'; this.trace = [];
     this.moveGoal = null; this.lookGoal = null; this.walk = false; this.crouch = false; this.firing = false; this.grenadeCd = rand(3, 8); this.boughtRound = -1; this.bombIntent = null;
-    this.role = 'rifler'; this.voiceCd = 0; this.plan = {};
+    this.role = 'rifler'; this.voiceCd = 0; this.plan = {}; this.cover = null; this.coverT = 0;
     this.brain = this.buildBrain();
   }
   setDifficulty(d) { this.diffName = d; this.d = DIFFICULTY[d] ?? DIFFICULTY.veterano; }
@@ -60,6 +60,33 @@ export class Bot extends Actor {
       if (!m || now - m.t > 0.8) this.memory.set(n.source, { pos: n.pos.clone().add(new THREE.Vector3(rand(-2, 2) * d / 20, 0, rand(-2, 2) * d / 20)), t: now, seen: false, heard: n.kind });
     }
     for (const [e, m] of this.memory) if (!e.alive || now - m.t > 12) this.memory.delete(e);
+  }
+  /** Levou tiro de quem não estava vendo: lembra de onde veio e reage (mais rápido nos níveis altos). */
+  takeDamage(info) {
+    const r = super.takeDamage(info);
+    const a = info?.attacker;
+    if (this.alive && a && a !== this && a.alive && (a.team !== this.team || this.team === 'FFA')) {
+      const m = this.memory.get(a);
+      if (!m || this.game.time - m.t > 0.5) this.memory.set(a, { pos: a.pos.clone(), t: this.game.time - (1 - (this.d.tactics ?? 0)) * 0.6, seen: false, heard: 'hit' });
+      if (Math.random() < (this.d.tactics ?? 0)) { this.lookGoal = a.eye.clone(); this.brainT = Math.min(this.brainT, 0.05); }
+    }
+    return r;
+  }
+  /** Procura um ponto próximo da navmesh onde o inimigo não enxerga nem a cabeça nem o peito. */
+  findCover(threat) {
+    const nav = this.game.world.nav, col = this.game.world.collision; if (!nav?.ok) return null;
+    const te = threat.eye ?? threat.pos.clone().setY(threat.pos.y + 1.6);
+    const dSelf = this.pos.distanceTo(threat.pos);
+    let best = null, bs = Infinity;
+    for (const r of [2.5, 4.5, 7]) for (let i = 0; i < 10; i++) {
+      const a = i / 10 * Math.PI * 2 + r;
+      const p = nav.closest(this.pos.clone().add(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r))); if (!p) continue;
+      if (Math.abs(p.y - this.pos.y) > 1.5) continue;
+      if (col.visible(te, p.clone().setY(p.y + 1.5)) || col.visible(te, p.clone().setY(p.y + 1.0))) continue;
+      const sc = p.distanceTo(this.pos) + (p.distanceTo(threat.pos) < dSelf - 1 ? 5 : 0);
+      if (sc < bs) { bs = sc; best = p; }
+    }
+    return best;
   }
   intel(e, pos) { const m = this.memory.get(e); if (!m || !m.seen || this.game.time - m.t > 1) this.memory.set(e, { pos: pos.clone(), t: this.game.time - 0.5, seen: false, radio: true }); }
   visibleEnemies() { const now = this.game.time; return [...this.memory].filter(([e, m]) => m.seen && now - m.t < 0.35 && e.alive).map(([e]) => e); }
@@ -100,7 +127,16 @@ export class Bot extends Actor {
     // movimento de combate: strafe / parar para atirar / agachar
     this.strafeT -= 0.1; if (this.strafeT <= 0) { this.strafeT = rand(0.4, 1.2); this.strafeDir = Math.random() < 0.5 ? -1 : 1; }
     const lowHp = this.hp < 30 && this.d.strafe > 0.5 && d < 25;
-    if (lowHp) { this.moveGoal = this.retreatPoint(); this.walk = false; }
+    const tac = this.d.tactics ?? 0;
+    // cobertura: recarregar ou se recompor fora da linha de tiro, depois voltar a espiar
+    const needReload = w && w.def.slot !== 'melee' && w.ammo <= Math.ceil(w.def.magazine * 0.15) && w.reserve > 0;
+    const hurt = this.lastHurt < 1.2 && this.hp < 55;
+    if (this.coverT <= 0 && (needReload || hurt) && d > 5 && Math.random() < tac) { this.cover = this.findCover(t); this.coverT = this.cover ? 2.2 + Math.random() : 0; }
+    if (this.coverT > 0 && this.cover) {
+      this.moveGoal = this.cover.clone(); this.walk = false; this.state = 'cobertura';
+      if (needReload && this.pos.distanceTo(this.cover) < 1.2) this.reload();
+    }
+    else if (lowHp) { this.moveGoal = this.retreatPoint(); this.walk = false; }
     else if (w?.def.slot === 'melee' || (w?.def.id === 'sg_bull' && d > 6)) { this.moveGoal = t.pos.clone(); this.walk = false; }
     else if (Math.random() < this.d.strafe) { const right = new THREE.Vector3(Math.cos(this.yaw), 0, -Math.sin(this.yaw)); this.moveGoal = this.pos.clone().addScaledVector(right, this.strafeDir * 3); this.walk = d > 20 && this.d.burstDiscipline > 0.6; }
     else this.moveGoal = null;
@@ -113,6 +149,8 @@ export class Bot extends Actor {
     if (this.firing && w?.def.auto && d > 14) { // rajadas controladas
       if (this.burstPause > 0) { this.firing = false; } else if (++this.burst > Math.round(3 + (1 - this.d.burstDiscipline) * 10)) { this.burst = 0; this.burstPause = 0.25 + this.d.burstDiscipline * 0.25; this.firing = false; }
     }
+    // parar para atirar (contra-strafe): o primeiro tiro sai preciso
+    if (this.firing && this.coverT <= 0 && d > 8 && w && w.def.slot !== 'melee' && w.def.id !== 'sg_bull' && Math.random() < tac * 0.8) this.moveGoal = null;
     if (w?.def.scope && w.scope === 0 && d > 10) this.toggleScope();
     return R;
   }
@@ -206,7 +244,7 @@ export class Bot extends Actor {
     if (!lookAt) return;
     _eye.copy(this.eye); const dir = lookAt.clone().sub(_eye);
     let yaw = Math.atan2(-dir.x, -dir.z), pitch = Math.atan2(dir.y, Math.hypot(dir.x, dir.z));
-    if (this.target && this.state === 'combate') {
+    if (this.target && (this.state === 'combate' || this.state === 'cobertura')) {
       this.seenTime += dt;
       // erro humano que diminui enquanto acompanha o alvo
       const settle = Math.max(0.15, 1 - this.seenTime * 1.2); const e = THREE.MathUtils.degToRad(this.aimErr * settle);
@@ -215,7 +253,7 @@ export class Bot extends Actor {
       const w = this.weapon; if (w) { const idx = Math.min(Math.floor(w.shotIndex), w.def.recoil.pattern.length - 1); const [rx, ry] = w.def.recoil.pattern[Math.max(0, idx)]; yaw += THREE.MathUtils.degToRad(rx * 0.5) * this.d.recoilControl; pitch -= THREE.MathUtils.degToRad(ry * 0.5) * this.d.recoilControl; }
     }
     this.desiredYaw = yaw; this.desiredPitch = pitch;
-    const k = 1 - Math.exp(-this.d.turnSpeed * dt * (this.state === 'combate' ? 1 : 0.6));
+    const k = 1 - Math.exp(-this.d.turnSpeed * dt * (this.state === 'combate' || this.state === 'cobertura' ? 1 : 0.6));
     this.yaw += angleDiff(this.yaw, yaw) * k; this.pitch += (pitch - this.pitch) * k;
     this.pitch = clamp(this.pitch, -1.3, 1.3);
   }
@@ -225,7 +263,7 @@ export class Bot extends Actor {
     if (!this.alive) return;
     const g = this.game;
     this.percT -= dt; if (this.percT <= 0) { this.percT = 0.2; this.perceive(); }
-    this.grenadeCd -= dt; this.burstPause -= dt; this.voiceCd -= dt;
+    this.grenadeCd -= dt; this.burstPause -= dt; this.voiceCd -= dt; if (this.coverT > 0) { this.coverT -= dt; if (this.coverT <= 0 || (this.weapon && this.weapon.reloading <= 0 && this.weapon.ammo > this.weapon.def.magazine * 0.5 && this.hp > 40 && this.pos.distanceTo(this.cover ?? this.pos) < 1.2 && this.coverT < 1.2)) { this.coverT = 0; this.cover = null; } }
     this.brainT -= dt;
     if (this.brainT <= 0) { this.brainT = 0.1; this.firing = false; this.jumpWanted = false; this.trace.length = 0; const frozen = g.mode?.isFrozen?.(this); if (!frozen || g.mode?.canBuy?.(this)) this.brain.tick({ trace: this.trace }); if (frozen) { this.moveGoal = null; } }
     this.followPath(dt);

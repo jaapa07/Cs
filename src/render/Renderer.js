@@ -6,6 +6,7 @@ import { SMAAPass } from 'three/examples/jsm/postprocessing/SMAAPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { GradePass } from './GradePass.js';
 import { Settings } from '../core/Settings.js';
 
 /** Renderizador principal: cena do mundo + passada do viewmodel (primeira pessoa) + pós-processamento. */
@@ -16,7 +17,7 @@ export class GameRenderer {
     const r = this.renderer;
     r.outputColorSpace = THREE.SRGBColorSpace;
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
-    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
     r.info.autoReset = false;
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(Settings.data.video.fov, 16 / 9, 0.05, 600);
@@ -64,8 +65,9 @@ export class GameRenderer {
     if (q.ao) { this.gtao = new GTAOPass(this.scene, this.camera, size.x, size.y); this.gtao.blendIntensity = 0.7; this.composer.addPass(this.gtao); } else this.gtao = null;
     // viewmodel por cima, limpando apenas a profundidade
     this.vmPass = new RenderPass(this.vmScene, this.vmCamera); this.vmPass.clear = false; this.vmPass.clearDepth = true; this.composer.addPass(this.vmPass);
-    if (q.bloom) { this.bloom = new UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.22, 0.4, 0.92); this.composer.addPass(this.bloom); } else this.bloom = null;
+    if (q.bloom) { this.bloom = new UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.3, 0.5, 0.88); this.composer.addPass(this.bloom); } else this.bloom = null;
     this.composer.addPass(new OutputPass());
+    this.grade = new GradePass(); this.grade.set(this.gradeOpts ?? {}); if (!q.lowEnd) this.composer.addPass(this.grade);
     if (q.aa) { this.smaa = new SMAAPass(size.x, size.y); this.composer.addPass(this.smaa); }
   }
 
@@ -78,7 +80,10 @@ export class GameRenderer {
   }
 
   /** Céu físico + névoa + mapa de ambiente PMREM a partir do próprio céu. */
-  setSky({ elevation = 35, azimuth = 210, turbidity = 6, rayleigh = 1.6, mie = 0.005, fog = '#b7c3cc', fogDensity = 0.006, sunColor = '#fff1d8', sunIntensity = 2.6, hemi = 0.7, hemiSky = '#cfe0ff', hemiGround = '#5a4c3e', exposure = 1, night = false } = {}) {
+  setSky({ elevation = 35, azimuth = 210, turbidity = 6, rayleigh = 1.6, mie = 0.005, fog = '#b7c3cc', fogDensity = 0.006, sunColor = '#fff1d8', sunIntensity = 2.6, hemi = 0.7, hemiSky = '#cfe0ff', hemiGround = '#5a4c3e', exposure = 1, night = false, grade = null } = {}) {
+    // gradação por mapa: noite mais fria e escura nas bordas, dia quente e contrastado
+    this.gradeOpts = { contrast: 1.12, saturation: 1.1, vignette: 0.32, split: 0.12, shadow: '#2a3d52', high: '#ffd9a8', ...(night ? { contrast: 1.08, saturation: 0.95, vignette: 0.42, split: 0.18, shadow: '#1d3352', high: '#ffcf99' } : {}), ...(grade ?? {}) };
+    this.grade?.set(this.gradeOpts);
     const u = this.sky.material.uniforms;
     u.turbidity.value = turbidity; u.rayleigh.value = rayleigh; u.mieCoefficient.value = mie; u.mieDirectionalG.value = 0.8;
     const phi = THREE.MathUtils.degToRad(90 - elevation), theta = THREE.MathUtils.degToRad(azimuth);
@@ -87,13 +92,13 @@ export class GameRenderer {
     this.hemi.intensity = hemi * 0.6; this.hemi.color.set(hemiSky); this.hemi.groundColor.set(hemiGround);
     this.scene.fog = new THREE.FogExp2(fog, fogDensity);
     this.renderer.toneMappingExposure = exposure * 0.9 * (Settings.data.video.brightness ?? 1);
-    this.vmSun.intensity = sunIntensity * 0.4; this.vmHemi.intensity = hemi * 0.6; this.vmHemi.color.set(hemiSky); this.vmHemi.groundColor.set(hemiGround); this.vmSun.color.set(sunColor);
+    this.vmSun.intensity = sunIntensity * 0.3; this.vmHemi.intensity = hemi * 0.6; this.vmHemi.color.set(hemiSky); this.vmHemi.groundColor.set(hemiGround); this.vmSun.color.set(sunColor);
     // ambiente
     const envScene = new THREE.Scene(); const sky2 = new Sky(); sky2.scale.setScalar(1000); sky2.material.uniforms = THREE.UniformsUtils.clone(u); envScene.add(sky2);
     if (night) { envScene.background = new THREE.Color('#0c1220'); }
     this.envRT?.dispose(); this.envRT = this.pmrem.fromScene(envScene, 0.02);
-    this.scene.environment = this.envRT.texture; this.scene.environmentIntensity = night ? 0.3 : 0.32;
-    this.vmScene.environment = this.envRT.texture; this.vmScene.environmentIntensity = night ? 0.15 : 0.3;
+    this.scene.environment = this.envRT.texture; this.scene.environmentIntensity = night ? 0.22 : 0.2; // o céu físico (com o disco do sol) é muito intenso no PMREM: valores altos deixam tudo lavado
+    this.vmScene.environment = this.envRT.texture; this.vmScene.environmentIntensity = night ? 0.04 : 0.06;
     this.sky.visible = !night;
     if (night) this.scene.background = new THREE.Color(fog); else this.scene.background = null;
   }
@@ -113,6 +118,7 @@ export class GameRenderer {
     this.renderer.info.reset();
     this.updateShadow();
     this.vmCamera.position.set(0, 0, 0); this.vmCamera.quaternion.identity();
+    if (this.grade) { this.grade.uniforms.uTime.value = performance.now() / 1000 % 100; this.grade.uniforms.uHurt.value = this.hurt ?? 0; }
     this.composer.render();
   }
   shouldRender(now) {
