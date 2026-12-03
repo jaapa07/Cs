@@ -29,9 +29,11 @@ export class WeaponState {
   }
   startReload() {
     if (this.reloading > 0 || this.def.magazine === Infinity || this.ammo >= this.def.magazine || this.reserve <= 0) return false;
-    this.reloading = this.def.shellReload ? this.def.reloadTime * 1.2 : this.def.reloadTime; this.scope = 0; return true;
+    this.reloading = this.def.shellReload ? this.def.reloadTime * 1.2 : this.def.reloadTime; this.reloadTotal = this.reloading; this.scope = 0; return true;
   }
   cancelReload() { if (this.def.shellReload) this.reloading = 0; }
+  /** Progresso da recarga (0 a 1), ou 0 quando não está recarregando. Usado pela animação em 3ª pessoa. */
+  get reloadProgress() { return this.reloading > 0 ? 1 - this.reloading / (this.reloadTotal || this.def.reloadTime) : 0; }
 }
 
 let ACTOR_ID = 1;

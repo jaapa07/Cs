@@ -61,7 +61,7 @@ export class CharacterModel {
       const a = this.mixer.clipAction(clip); this.actions[k] = a;
       if (k === 'death' || k === 'hit' || k === 'hit2' || k === 'interact') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = k === 'death'; }
     }
-    this.state = null; this.current = null; this.aimPitch = 0; this.weapon = null; this.dead = false; this.crouch = 0; this.armed = true; this.oneShot = null;
+    this.state = null; this.current = null; this.aimPitch = 0; this.weapon = null; this.dead = false; this.crouch = 0; this.armed = true; this.oneShot = null; this.throwT = -1;
     this.play('idle', 0);
   }
   play(state, fade = 0.2, timeScale = 1) {
@@ -78,6 +78,8 @@ export class CharacterModel {
     a.reset(); a.setEffectiveWeight(w); a.fadeIn(0.05).play(); this.oneShot = a;
     setTimeout(() => a.fadeOut(0.2), (a.getClip().duration * 0.6) * 1000);
   }
+  /** Começa a animação procedural de arremesso (granada): o braço direito vai para trás da cabeça e lança. */
+  playThrow() { if (!this.dead) this.throwT = 0; }
   attachWeapon(obj) {
     if (this.weapon) this.root.remove(this.weapon);
     this.weapon = obj; if (obj) { this.root.add(obj); obj.traverse(o => { if (o.isMesh) o.castShadow = true; }); }
@@ -94,7 +96,7 @@ export class CharacterModel {
   /**
    * Atualiza animação. vel: velocidade no mundo; yaw: direção do corpo; pitch: mira vertical.
    */
-  update(dt, { vel, yaw, pitch = 0, crouched = false, aiming = true, interacting = false, recoil = 0, pos = null }) {
+  update(dt, { vel, yaw, pitch = 0, crouched = false, aiming = true, interacting = false, recoil = 0, pos = null, reload = 0 }) {
     this.root.rotation.y = yaw; if (pos) this.root.position.copy(pos); this.root.updateMatrixWorld();
     if (!this.dead) {
       _fwd.set(-Math.sin(yaw), 0, -Math.cos(yaw)); _right.set(Math.cos(yaw), 0, -Math.sin(yaw));
@@ -139,20 +141,57 @@ export class CharacterModel {
       const dir = new THREE.Vector3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
       const isPistol = !this.weapon.userData.fore;
       const right = _right; const up = new THREE.Vector3().crossVectors(right, dir).normalize();
-      const gp = chest.clone().addScaledVector(dir, isPistol ? 0.42 : 0.22).addScaledVector(right, isPistol ? 0.06 : 0.13).addScaledVector(up, isPistol ? 0.08 : -0.02).addScaledVector(dir, -recoil * 0.04);
+      // recarga: a arma baixa, inclina para o lado e aponta para baixo; e = 0..1 (entra e sai suave)
+      const e = reload > 0 ? THREE.MathUtils.smoothstep(reload, 0, 0.12) * (1 - THREE.MathUtils.smoothstep(reload, 0.85, 1)) : 0;
+      const wdir = e > 0 ? dir.clone().applyAxisAngle(right, -0.55 * e).normalize() : dir;
+      const wup = e > 0 ? new THREE.Vector3().crossVectors(right, wdir).normalize().applyAxisAngle(wdir, 0.5 * e) : up;
+      const gp = chest.clone().addScaledVector(dir, isPistol ? 0.42 : 0.22).addScaledVector(right, isPistol ? 0.06 : 0.13).addScaledVector(up, (isPistol ? 0.08 : -0.02) - 0.1 * e).addScaledVector(dir, -recoil * 0.04 - 0.08 * e);
       this.weapon.position.copy(gp); this.root.worldToLocal(this.weapon.position);
-      const m = new THREE.Matrix4().lookAt(new THREE.Vector3(), dir.clone().negate(), up);
+      const m = new THREE.Matrix4().lookAt(new THREE.Vector3(), wdir.clone().negate(), wup);
       const wq = new THREE.Quaternion().setFromRotationMatrix(m);
       this.root.getWorldQuaternion(_q); this.weapon.quaternion.copy(_q.invert().multiply(wq));
       this.weapon.updateMatrixWorld(true);
       const grip = this.weapon.localToWorld(new THREE.Vector3(0, -0.02, 0.02));
-      const fore = this.weapon.userData.fore ? this.weapon.localToWorld(this.weapon.userData.fore.clone().add(new THREE.Vector3(0, -0.03, 0))) : this.weapon.localToWorld(new THREE.Vector3(-0.02, -0.03, 0.05));
+      const foreL = this.weapon.userData.fore ? this.weapon.userData.fore.clone().add(new THREE.Vector3(0, -0.03, 0)) : new THREE.Vector3(-0.02, -0.03, 0.05);
+      let fore = this.weapon.localToWorld(foreL.clone());
+      if (e > 0) {
+        // mão de apoio: carregador -> cinto (pega outro) -> carregador -> guarda-mão
+        const mag = this.weapon.localToWorld(new THREE.Vector3().lerpVectors(new THREE.Vector3(0, -0.02, 0.02), foreL, 0.35).add(new THREE.Vector3(0, -0.1, 0)));
+        const belt = chest.clone().addScaledVector(up, -0.5).addScaledVector(right, -0.12).addScaledVector(dir, 0.12);
+        const k = (a, b) => THREE.MathUtils.smoothstep(reload, a, b);
+        const t1 = k(0.1, 0.3), t2 = k(0.32, 0.5), t3 = k(0.55, 0.72), t4 = k(0.78, 0.92);
+        const p = fore.clone().lerp(mag, t1).lerp(belt, t2).lerp(mag, t3).lerp(fore, t4);
+        fore = p;
+      }
       const elbowR = chest.clone().addScaledVector(right, 0.5).addScaledVector(up, -0.6);
       const elbowL = chest.clone().addScaledVector(right, -0.5).addScaledVector(up, -0.6);
       solveTwoBone(B['UpperArm.R'], B['LowerArm.R'], B['Hand.R'], grip, elbowR);
       solveTwoBone(B['UpperArm.L'], B['LowerArm.L'], B['Hand.L'], fore, elbowL);
       this.weapon.visible = true;
     } else if (this.weapon) this.weapon.visible = !!aiming;
+    if (this.throwT >= 0) this.throwPose(dt, yaw, pitch);
+  }
+  /** Arremesso procedural: preparo (mão atrás da cabeça), lançamento à frente e volta à pose normal. */
+  throwPose(dt, yaw, pitch) {
+    const T = 0.8; this.throwT += dt;
+    const t = this.throwT, B = this.bones;
+    if (t >= T || !B.Chest || !B['UpperArm.R']) { this.throwT = -1; if (this.weapon) this.weapon.visible = true; return; }
+    const chest = B.Chest.getWorldPosition(new THREE.Vector3());
+    const p = THREE.MathUtils.clamp(pitch, -0.6, 0.8);
+    const dir = new THREE.Vector3(-Math.sin(yaw) * Math.cos(p), Math.sin(p), -Math.cos(yaw) * Math.cos(p));
+    const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), up = new THREE.Vector3(0, 1, 0);
+    const k = (a, b) => THREE.MathUtils.smoothstep(t, a, b);
+    const w = k(0, 0.1) * (1 - k(0.6, T));                       // peso do IK (entra e sai)
+    const back = chest.clone().addScaledVector(up, 0.42).addScaledVector(right, 0.22).addScaledVector(dir, -0.28);
+    const out = chest.clone().addScaledVector(up, 0.12).addScaledVector(right, 0.08).addScaledVector(dir, 0.62);
+    const hand = back.clone().lerp(out, k(0.32, 0.48));
+    const lead = chest.clone().addScaledVector(up, 0.2).addScaledVector(right, -0.25).addScaledVector(dir, 0.45 * (1 - k(0.35, 0.55)) + 0.1);
+    if (this.weapon) this.weapon.visible = t > 0.6;                // a arma "sai da mão" durante o arremesso
+    solveTwoBone(B['UpperArm.R'], B['LowerArm.R'], B['Hand.R'], hand, chest.clone().addScaledVector(right, 0.6).addScaledVector(up, -0.2), w);
+    if (B['UpperArm.L']) solveTwoBone(B['UpperArm.L'], B['LowerArm.L'], B['Hand.L'], lead, chest.clone().addScaledVector(right, -0.6).addScaledVector(up, -0.4), w);
+    // tronco gira um pouco para trás no preparo e para frente no lançamento
+    const twist = (0.35 * k(0.05, 0.3) - 0.6 * k(0.32, 0.5)) * (1 - k(0.6, T));
+    _q.setFromAxisAngle(up, twist); this.rotW(B.Chest, _q);
   }
   rotW(bone, q) { if (!bone) return; bone.parent.getWorldQuaternion(_q2); _w2.copy(_q2).multiply(bone.quaternion).premultiply(q); bone.quaternion.copy(_q2.invert().multiply(_w2)); bone.updateMatrixWorld(true); }
 

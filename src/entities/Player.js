@@ -87,7 +87,7 @@ export class Player extends Actor {
     const targetFov = scoped ? 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(fovBase) / 2) / zoom)) : fovBase;
     if (Math.abs(this.camera.fov - targetFov) > 0.05) { this.camera.fov = scoped ? targetFov : damp(this.camera.fov, targetFov, 20, dt); this.camera.updateProjectionMatrix(); }
     this.viewmodel.update(dt, { lookDX: inp.mouse.dx, lookDY: inp.mouse.dy, speed01: Math.min(1, sp / MOVE.maxSpeed), onGround: this.motor.onGround, crouched: this.motor.crouching, scoped, reloading: this.weapon?.reloading > 0, bobScale: bobOn, planting: !!this.interacting });
-    if (this.model) this.model.update(dt, { vel: this.motor.vel, yaw: this.yaw, pitch: this.pitch, crouched: this.motor.crouching, pos: this.pos });
+    if (this.model) this.model.update(dt, { vel: this.motor.vel, yaw: this.yaw, pitch: this.pitch, crouched: this.motor.crouching, pos: this.pos, reload: this.weapon?.reloadProgress ?? 0 });
   }
   surfaceBelow() { const h = this.game.world.collision.raycast(this.pos.clone().setY(this.pos.y + 0.3), new THREE.Vector3(0, -1, 0), 1); return h?.surf ?? 'concrete'; }
 

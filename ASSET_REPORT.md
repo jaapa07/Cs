@@ -48,6 +48,6 @@ O validador confere três coisas: (a) todo caminho de asset citado em `src/` exi
 - **Sem KTX2:** o encoder Basis/`toktx` não estava disponível; as texturas são JPG.
 - **Personagens low-poly estilizados** (Quaternius). O jogo não tem modelos realistas de alta resolução.
 - **Armas:** as do pacote sci-fi foram repintadas para tons militares, mas o desenho continua levemente futurista.
-- **Animações de terceira pessoa:** vêm do pacote (andar, correr, lateral, morte, dano, interagir). Mira, agachamento e empunhadura com as duas mãos são procedurais (IK). Não existe animação gravada de recarga em terceira pessoa.
+- **Animações de terceira pessoa:** vêm do pacote (andar, correr, lateral, morte, dano, interagir). Mira, agachamento, empunhadura com as duas mãos, recarga e arremesso são procedurais (IK). Não existe animação gravada de recarga em terceira pessoa.
 - **Primeira pessoa:** recarga, inspeção, arremesso e facada são animações procedurais.
 - **Vozes:** sem dublagem; há legendas e síntese de voz do navegador.

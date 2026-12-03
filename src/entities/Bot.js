@@ -241,7 +241,7 @@ export class Bot extends Actor {
     this.jumpWanted = false;
     const sp = this.motor.speed2D;
     if (this.motor.onGround && sp > 0.5) { this.stepDist += sp * dt; if (this.stepDist > 2.1) { this.stepDist = 0; if (!this.walk && !this.motor.crouching && sp > MOVE.maxSpeed * 0.55) { const surf = g.world.collision.raycast(this.pos.clone().setY(this.pos.y + 0.3), new THREE.Vector3(0, -1, 0), 1)?.surf; g.audio.footstep(surf, this.pos, false); g.noise(this.pos, 22, this, 'step'); } } }
-    this.model?.update(dt, { vel: this.motor.vel, yaw: this.yaw, pitch: this.pitch, crouched: this.motor.crouching, interacting: !!this.interacting, recoil: this.weapon?.sinceShot < 0.1 ? 1 : 0, pos: this.pos });
+    this.model?.update(dt, { vel: this.motor.vel, yaw: this.yaw, pitch: this.pitch, crouched: this.motor.crouching, interacting: !!this.interacting, recoil: this.weapon?.sinceShot < 0.1 ? 1 : 0, pos: this.pos, reload: this.weapon?.reloadProgress ?? 0 });
   }
   /** Rótulo para a ferramenta de depuração (F9). */
   debugLabel() { return `${this.name} [${this.d.label}] ${this.state}${this.target ? ' → ' + this.target.name : ''} hp${Math.max(0, Math.round(this.hp))} ${this.weapon?.def.name ?? ''}`; }

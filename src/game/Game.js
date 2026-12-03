@@ -153,6 +153,7 @@ export class Game {
     const fuse = { he: 1.6, flash: 1.5, smoke: 1.8, decoy: 2.0, molotov: 3.0, incend: 3.0 }[type];
     this.projectiles.push({ type, mesh, pos, vel, t: 0, fuse, owner: thrower, rest: 0, bounces: 0 });
     this.audio.play('pin', thrower.isPlayer ? null : pos, { volume: 0.4 });
+    thrower.model?.playThrow?.(); // animação de arremesso em 3ª pessoa
     this.noise(pos, 10, thrower, 'throw');
     thrower.stats.grenades = (thrower.stats.grenades ?? 0) + 1;
     if (!thrower.grenades.length && thrower.current === 'grenade') thrower.switchTo(thrower.slots.primary ? 'primary' : 'secondary');

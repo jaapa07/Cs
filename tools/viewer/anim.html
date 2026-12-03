@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;overflow:hidden}canvas{width:100%;height:100%;display:block}</style></head>
+<body><canvas id="c"></canvas><script type="module">
+// Quadros das animações procedurais de 3ª pessoa: recarga (fuzil e pistola) e arremesso.
+// Uso: tools/viewer/anim.html?t=0.4  (t = progresso da recarga; o arremesso usa t * 0.8 s)
+import * as THREE from 'three';
+import { GameRenderer } from '/src/render/Renderer.js';
+import { CharacterModel, APPEARANCES } from '/src/entities/CharacterModel.js';
+import { weaponInstance } from '/src/weapons/WeaponModels.js';
+window.__ZQ_TEST = true;
+const q = new URLSearchParams(location.search); const t = Number(q.get('t') ?? 0.4);
+const gr = new GameRenderer(document.getElementById('c')); gr.setSky({});
+const g = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: '#777' })); g.rotation.x = -Math.PI / 2; g.receiveShadow = true; gr.scene.add(g);
+const list = [[APPEARANCES.FT[0], 'r_eagle', 'reload'], [APPEARANCES.INS[0], 'p_guard', 'reload'], [APPEARANCES.INS[3], 'r_falcon', 'throw']];
+const yaw = Number(q.get('yaw') || 0.9);
+for (const [i, [ap, w, kind]] of list.entries()) {
+  const c = await CharacterModel.create(ap); c.root.position.set((i - 1) * 1.5, 0, 0); gr.scene.add(c.root);
+  c.attachWeapon(await weaponInstance(w));
+  for (let k = 0; k < 10; k++) c.update(0.03, { vel: new THREE.Vector3(), yaw, pitch: 0, pos: c.root.position });
+  if (kind === 'throw') { c.playThrow(); c.update(t * 0.8, { vel: new THREE.Vector3(), yaw, pitch: 0, pos: c.root.position }); }
+  else c.update(0.016, { vel: new THREE.Vector3(), yaw, pitch: 0, pos: c.root.position, reload: t });
+}
+gr.camera.fov = 28; gr.camera.updateProjectionMatrix(); gr.camera.position.set(Number(q.get('cx') || -2.5), 1.6, Number(q.get('cz') || -7)); gr.camera.lookAt(0, 1.0, 0);
+gr.render(); window.__done = true;
+</script></body></html>
